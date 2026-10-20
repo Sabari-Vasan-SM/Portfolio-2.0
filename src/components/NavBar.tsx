@@ -11,11 +11,29 @@ import {
     Wrench,
     X,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Dock, { type DockItemData } from "@/components/Dock";
 
 const NavBar = () => {
     const [menuOpen, setMenuOpen] = useState(false);
+    const [activeSection, setActiveSection] = useState("hero");
+
+    useEffect(() => {
+        const sectionIds = ["hero", "about", "skills", "projects", "experience", "education", "certifications", "terminal", "contact"];
+        const handleScroll = () => {
+            const scrollPos = window.scrollY + window.innerHeight * 0.35;
+            for (let i = sectionIds.length - 1; i >= 0; i--) {
+                const el = document.getElementById(sectionIds[i]);
+                if (el && el.offsetTop <= scrollPos) {
+                    setActiveSection(sectionIds[i]);
+                    break;
+                }
+            }
+        };
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        handleScroll();
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
 
     const scrollTo = (id: string) => {
         document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -23,15 +41,15 @@ const NavBar = () => {
     };
 
     const items: DockItemData[] = [
-        { icon: <House size={18} />, label: "Home", onClick: () => scrollTo("hero") },
-        { icon: <User size={18} />, label: "About", onClick: () => scrollTo("about") },
-        { icon: <Wrench size={18} />, label: "Skills", onClick: () => scrollTo("skills") },
-        { icon: <FolderOpen size={18} />, label: "Projects", onClick: () => scrollTo("projects") },
-        { icon: <Briefcase size={18} />, label: "Experience", onClick: () => scrollTo("experience") },
-        { icon: <BookOpen size={18} />, label: "Education", onClick: () => scrollTo("education") },
-        { icon: <GraduationCap size={18} />, label: "Credentials", onClick: () => scrollTo("certifications") },
-        { icon: <FileTerminal size={18} />, label: "Terminal", onClick: () => scrollTo("terminal") },
-        { icon: <Mail size={18} />, label: "Contact", onClick: () => scrollTo("contact") },
+        { icon: <House size={20} />, label: "Home", active: activeSection === "hero", onClick: () => scrollTo("hero") },
+        { icon: <User size={20} />, label: "About", active: activeSection === "about", onClick: () => scrollTo("about") },
+        { icon: <Wrench size={20} />, label: "Skills", active: activeSection === "skills", onClick: () => scrollTo("skills") },
+        { icon: <FolderOpen size={20} />, label: "Projects", active: activeSection === "projects", onClick: () => scrollTo("projects") },
+        { icon: <Briefcase size={20} />, label: "Experience", active: activeSection === "experience", onClick: () => scrollTo("experience") },
+        { icon: <BookOpen size={20} />, label: "Education", active: activeSection === "education", onClick: () => scrollTo("education") },
+        { icon: <GraduationCap size={20} />, label: "Credentials", active: activeSection === "certifications", onClick: () => scrollTo("certifications") },
+        { icon: <FileTerminal size={20} />, label: "Terminal", active: activeSection === "terminal", onClick: () => scrollTo("terminal") },
+        { icon: <Mail size={20} />, label: "Contact", active: activeSection === "contact", onClick: () => scrollTo("contact") },
     ];
 
     const mobileLinks = [
@@ -48,8 +66,26 @@ const NavBar = () => {
 
     return (
         <>
-            <nav className="fixed bottom-0 left-0 right-0 z-50 hidden px-3 pb-4 md:block md:pb-5">
-                <Dock items={items} panelHeight={74} baseItemSize={54} magnification={82} />
+            <nav className="fixed bottom-0 left-0 right-0 z-50 hidden pointer-events-none md:block h-24">
+                <Dock
+                    items={items}
+                    baseItemSize={52}
+                    magnification={86}
+                    panelHeight={74}
+                    accentColor="#22c55e"
+                    badgeColor="#ef4444"
+                    position="bottom"
+                    distance={200}
+                    gap={12}
+                    roundness={0.5}
+                    bounce
+                    autoHide={false}
+                    tiles
+                    showLabels
+                    showIndicators
+                    showBadges={false}
+                    className="pointer-events-auto"
+                />
             </nav>
 
             <nav className="fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-background/90 px-4 py-3 backdrop-blur-md md:hidden">

@@ -114,11 +114,15 @@ const SkillsSection = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
         >
-          <p className="text-terminal-dim text-xs tracking-widest mb-2">
+          <p
+            className="text-terminal-dim text-xs tracking-widest mb-2 section-tag cursor-target inline-block"
+            data-cursor-label="SECTION: SKILLS"
+          >
             <span className="text-terminal-green">~/</span>skills
           </p>
           <ScrollFloat
-            containerClassName="text-3xl md:text-4xl font-bold mb-10 text-foreground"
+            containerClassName="text-3xl md:text-4xl font-bold mb-10 text-foreground cursor-target"
+            data-cursor-label="TECHNICAL EXPERTISE"
             animationDuration={1}
             ease="back.inOut(2)"
             scrollStart="center bottom+=50%"

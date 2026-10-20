@@ -82,11 +82,15 @@ const AboutSection = () => {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <p className="text-terminal-dim text-xs tracking-widest mb-2">
+          <p
+            className="text-terminal-dim text-xs tracking-widest mb-2 section-tag cursor-target inline-block"
+            data-cursor-label="SECTION: ABOUT"
+          >
             <span className="text-terminal-green">~/</span>about
           </p>
           <ScrollFloat
-            containerClassName="text-3xl md:text-4xl font-bold mb-2 text-foreground"
+            containerClassName="text-3xl md:text-4xl font-bold mb-2 text-foreground cursor-target"
+            data-cursor-label="CAREER OBJECTIVE"
             animationDuration={1}
             ease="back.inOut(2)"
             scrollStart="center bottom+=50%"

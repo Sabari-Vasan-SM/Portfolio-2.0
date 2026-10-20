@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Eye } from "lucide-react";
 import { useState, useEffect } from "react";
-import profileImage from "@/assets/profile.webp";
+import profileImage from "@/assets/profile.png";
 import resumeFile from "@/assets/Sabarivasan_Resume.pdf";
 import Lanyard from "@/components/Lanyard";
 import LanyardCard from "@/components/LanyardCard";
@@ -29,7 +29,10 @@ const HeroSection = () => {
       {/* Scanline overlay */}
       <div className="absolute inset-0 scanline pointer-events-none opacity-50" />
 
-      <div className="absolute left-1/2 top-6 z-20 hidden w-[min(99vw,1320px)] -translate-x-1/2 whitespace-nowrap border border-white/10 bg-background/35 px-3 py-3 text-center text-[clamp(0.55rem,0.9vw,0.92rem)] leading-relaxed text-muted-foreground backdrop-blur-sm md:block md:top-8">
+      <div
+        className="absolute left-1/2 top-6 z-20 hidden w-[min(99vw,1320px)] -translate-x-1/2 whitespace-nowrap border border-white/10 bg-background/35 px-3 py-3 text-center text-[clamp(0.55rem,0.9vw,0.92rem)] leading-relaxed text-muted-foreground backdrop-blur-sm md:block md:top-8 cursor-target"
+        data-cursor-label="QUOTE"
+      >
         <ScrambledText radius={100} duration={1.2} speed={0.5} scrambleChars=".:" className="hero-quote-scramble">
           "Even something is not achieved by fate or divine help,consitancy effort & Hardwork ,will pay you a rightful reward !!"
         </ScrambledText>
@@ -45,7 +48,8 @@ const HeroSection = () => {
           <div className="text-left">
             {/* Status badge */}
             <motion.div
-              className="inline-flex items-center gap-2 px-4 py-1.5 mb-8 terminal-border rounded-full"
+              className="inline-flex items-center gap-2 px-4 py-1.5 mb-8 terminal-border rounded-full cursor-target"
+              data-cursor-label="AVAILABLE FOR HIRE"
               animate={{ boxShadow: ["0 0 5px hsl(0 0% 100% / 0.1)", "0 0 15px hsl(0 0% 100% / 0.25)", "0 0 5px hsl(0 0% 100% / 0.1)"] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
@@ -56,7 +60,9 @@ const HeroSection = () => {
             <div className="mb-4 mt-2 hidden md:block">
               <SplitText
                 text="Hi, I'm SabariVasan"
-                className="text-5xl md:text-7xl font-bold tracking-tight text-terminal-green text-glow justify-start text-left"
+                tag="h1"
+                data-cursor-label="SABARIVASAN"
+                className="text-5xl md:text-7xl font-bold tracking-tight text-terminal-green text-glow justify-start text-left cursor-target"
                 delay={60}
                 duration={1.25}
                 ease="power3.out"
@@ -73,7 +79,9 @@ const HeroSection = () => {
             <div className="mb-4 mt-2 md:hidden">
               <SplitText
                 text="Hi, I'm SabariVasan"
-                className="text-5xl font-bold tracking-tight text-terminal-green text-glow justify-start text-left"
+                tag="h1"
+                data-cursor-label="SABARIVASAN"
+                className="text-5xl font-bold tracking-tight text-terminal-green text-glow justify-start text-left cursor-target"
                 delay={60}
                 duration={1.25}
                 ease="power3.out"
@@ -88,7 +96,10 @@ const HeroSection = () => {
             </div>
 
             {/* Typing role */}
-            <div className="text-xl md:text-2xl mb-2 h-10 flex items-center justify-start">
+            <div
+              className="text-xl md:text-2xl mb-2 h-10 flex items-center justify-start cursor-target w-fit"
+              data-cursor-label="ROLE: FULL STACK"
+            >
               <TextType
                 text={roles}
                 typingSpeed={75}
@@ -108,6 +119,7 @@ const HeroSection = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-start items-start sm:items-center">
               <motion.button
                 onClick={() => window.open(resumeFile, "_blank", "noopener,noreferrer")}
+                data-cursor-label="VIEW RESUME"
                 className="group relative px-8 py-3 terminal-border text-terminal-green text-sm tracking-widest uppercase overflow-hidden cursor-none"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
@@ -123,6 +135,7 @@ const HeroSection = () => {
 
               <motion.button
                 onClick={() => setShowLanyardPopup(true)}
+                data-cursor-label="VIEW ID CARD"
                 className="group relative px-8 py-3 terminal-border text-muted-foreground text-sm tracking-widest uppercase overflow-hidden cursor-none"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}

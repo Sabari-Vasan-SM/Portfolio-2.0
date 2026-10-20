@@ -10,7 +10,7 @@ import TerminalSection from "@/components/TerminalSection";
 import ContactSection from "@/components/ContactSection";
 import FooterSection from "@/components/FooterSection";
 import ChatBot from "@/components/ChatBot";
-import CustomCursor from "@/components/CustomCursor";
+import TargetCursor from "@/components/TargetCursor";
 import DotGrid from "@/components/DotGrid";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -46,7 +46,25 @@ const Index = () => {
       <div className="fixed inset-0 z-[1] bg-background/70" />
 
       <div className="relative z-10">
-        {!isMobile && <CustomCursor />}
+        {!isMobile && (
+          <TargetCursor
+            spinDuration={2}
+            hoverDuration={0.2}
+            size={36}
+            cornerSize={12}
+            thickness={3}
+            padding={6}
+            dotSize={4}
+            cursorColor="#ffffff"
+            cursorColorOnTarget="#ffffff"
+            blendMode="difference"
+            parallaxOn
+            matchRadius
+            showLabel
+            clickEffect
+            hideDefaultCursor
+          />
+        )}
         <NavBar />
         <HeroSection />
         <AboutSection />

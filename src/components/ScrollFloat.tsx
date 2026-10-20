@@ -6,7 +6,7 @@ import "./ScrollFloat.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface ScrollFloatProps {
+interface ScrollFloatProps extends React.HTMLAttributes<HTMLHeadingElement> {
     children: ReactNode;
     scrollContainerRef?: RefObject<HTMLElement>;
     containerClassName?: string;
@@ -28,6 +28,7 @@ const ScrollFloat = ({
     scrollStart = "center bottom+=50%",
     scrollEnd = "bottom bottom-=40%",
     stagger = 0.03,
+    ...rest
 }: ScrollFloatProps) => {
     const containerRef = useRef<HTMLHeadingElement>(null);
     const isMobile = useIsMobile();
@@ -84,14 +85,14 @@ const ScrollFloat = ({
 
     if (isMobile) {
         return (
-            <h2 ref={containerRef} className={`scroll-float ${containerClassName}`.trim()}>
+            <h2 ref={containerRef} className={`scroll-float ${containerClassName}`.trim()} {...rest}>
                 <span className={`scroll-float-text ${textClassName}`.trim()}>{children}</span>
             </h2>
         );
     }
 
     return (
-        <h2 ref={containerRef} className={`scroll-float ${containerClassName}`.trim()}>
+        <h2 ref={containerRef} className={`scroll-float ${containerClassName}`.trim()} {...rest}>
             <span className={`scroll-float-text ${textClassName}`.trim()}>{splitText}</span>
         </h2>
     );

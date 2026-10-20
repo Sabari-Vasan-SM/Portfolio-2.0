@@ -223,11 +223,15 @@ const CertificationsSection = () => {
     <section id="certifications" className="py-24 px-6" ref={ref}>
       <div className="max-w-5xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}}>
-          <p className="text-terminal-dim text-xs tracking-widest mb-2">
+          <p
+            className="text-terminal-dim text-xs tracking-widest mb-2 section-tag cursor-target inline-block"
+            data-cursor-label="SECTION: CREDENTIALS"
+          >
             <span className="text-terminal-green">~/</span>credentials
           </p>
           <ScrollFloat
-            containerClassName="text-3xl md:text-4xl font-bold mb-10 text-foreground"
+            containerClassName="text-3xl md:text-4xl font-bold mb-10 text-foreground cursor-target"
+            data-cursor-label="CERTIFICATIONS"
             animationDuration={1}
             ease="back.inOut(2)"
             scrollStart="center bottom+=50%"

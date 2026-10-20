@@ -1,10 +1,11 @@
 import { motion, useInView } from "framer-motion";
-import { useMemo, useRef, useState } from "react";
-import ChromaGrid from "@/components/ChromaGrid";
-import ProjectPreviewModal from "@/components/ProjectPreviewModal";
+import { useMemo, useRef, useState, useEffect } from "react";
+import Folder from "@/components/Folder";
+import ProjectPreviewModal, { ProjectData } from "@/components/ProjectPreviewModal";
 import ScrollFloat from "@/components/ScrollFloat";
+import { Layers, ExternalLink } from "lucide-react";
 
-const projects = [
+const projects: ProjectData[] = [
   {
     title: "Gloss Salon Management System",
     description:
@@ -94,7 +95,7 @@ const projects = [
     description:
       "A secure and user-friendly React Native application for storing and managing all your passwords with ease.",
     fullDescription:
-      "Password Saver is a mobile app built with React Native and Expo, designed to simplify password management while ensuring strong security. It provides secure authentication, PIN protection, and user-specific data isolation. Users can add, manage, and search their saved credentials, copy passwords to the clipboard with a single tap, and delete entries when no longer needed. With a modern UI/UX built using React Navigation, AsyncStorage, and Expo’s ecosystem, the app delivers a smooth, minimal, and reliable experience for both Android and iOS.",
+      "Password Saver is a mobile app built with React Native and Expo, designed to simplify password management while ensuring strong security. It provides secure authentication, PIN protection, and user-specific data isolation. Users can add, manage, and search their saved credentials, copy passwords to the clipboard with a single tap, and delete entries when no longer needed.",
     image:
       "https://blogger.googleusercontent.com/img/a/AVvXsEiH79fRiTQuxfmc_wJKqPuP1sIVE8LqaxEzd1RU-_z724BilPItz0eU2EUCVUWmFwzLkACnT4lfPCYYypppIi3yCCQAUqbZqqjy7F_N_WIptzft6dm91zN9HjGrEC0MF6mEubHKzRkqiebd1Haavh08Z8Yli-7tqt0BSf3pTmsdRldNob7JKZ-7w9OdEBay",
     link: "https://github.com/Sabari-Vasan-SM/PasswordSaver",
@@ -117,7 +118,7 @@ const projects = [
     description:
       "An IoT-based air quality monitoring system using ESP32 and real-time dashboards built with React and TailwindCSS.",
     fullDescription:
-      "An advanced air quality monitoring system leveraging ESP32 microcontroller and multiple sensors (MQ-6, MQ-135, DHT11) to detect gas concentrations, temperature, and humidity. Real-time data is visualized through a dynamic dashboard built in React with TailwindCSS, while alerts are sent via Twilio SMS when thresholds are crossed. Sensor data is also logged to the cloud using ThingSpeak for historical analysis and tracking.",
+      "An advanced air quality monitoring system leveraging ESP32 microcontroller and multiple sensors (MQ-6, MQ-135, DHT11) to detect gas concentrations, temperature, and humidity. Real-time data is visualized through a dynamic dashboard built in React with TailwindCSS, while alerts are sent via Twilio SMS when thresholds are crossed.",
     image:
       "https://blogger.googleusercontent.com/img/a/AVvXsEjpTHAvwiWZJqFFsG1sh3RvTkswRq3a7vE0KO_9UhuallyZzdZahPiu50EEvhmqhHuJcRVG_ma2M3AC8I73BFgtaAFAvrqof6X-YnVxXqE-UstKUSH25rcDT9YDgxA4j9sJ3_U9vhIij5DSxc8hNhzkw4HgrAwSMFOH5t-H9JVcIqmsTMUsuKit1IsPob1x",
     link: "https://airqualitymonitor1.netlify.app/",
@@ -180,7 +181,7 @@ const projects = [
     description:
       "A social platform connecting sports enthusiasts, organizing events, and building communities around sports.",
     fullDescription:
-      "Sport-Connect is a comprehensive social platform designed to bring sports enthusiasts together. Users can create profiles, join sports communities, organize events, find playing partners, and track their sports activities. The platform includes real-time messaging, event management, and location-based features.",
+      "Sport-Connect is a comprehensive social platform designed to bring sports enthusiasts together. Users can create profiles, join sports communities, organize events, find playing partners, and track their sports activities.",
     image:
       "https://blogger.googleusercontent.com/img/a/AVvXsEjeS-5K7mj-AKhlX3nqXZXUdvbgZOz9mESOPz2sGrD2-gIOQSdegdHHHqpyIdZQvJKyH1pIFStddUKFs2bTdp5vVAXl90T_hpkPMq_OLwR07Y-ML-zHqSTWi9I-8_V6_7dlicXodvSXEfbSvgbZQMYKWxSMXUcpL9QadTCE6dAy_JjCPghkOrweLHdVY8uv",
     link: "https://github.com/Sabari-Vasan-SM/Sport-Connect-SIH-",
@@ -199,21 +200,18 @@ const projects = [
     description:
       "An intelligent computer vision system for detecting and localizing gear defects using YOLOv8 Oriented Object Detection (OBB).",
     fullDescription:
-      "A deep learning–based gear fault detection system that uses YOLOv8 with oriented bounding boxes to accurately identify, localize, and visualize multiple types of gear defects. The system supports rotated defect detection, real-time inference, overlay visualization, and performance analysis using metrics such as precision, recall, F1-score, and mAP.",
+      "A deep learning–based gear fault detection system that uses YOLOv8 with oriented bounding boxes to accurately identify, localize, and visualize multiple types of gear defects. The system supports rotated defect detection, real-time inference, and performance analysis.",
     image:
       "https://blogger.googleusercontent.com/img/a/AVvXsEgKmFwmaA9c6OsRvYIp8Bo6wdK9XYMeNaCT4q1fmbvBHwVSocYXkayYi7bfnVzUG_XjUaZE0yuFsURNP7DIsQXydBSV3qdCCBe6u333xWg-V6JS8BnRoqCmljnKu9EMrXQjCSpzaX2GdGpN1AqvrViGa52MooQRf30oi5Eg0vYoVKK2BrLQmWIdsajbsFp0",
-    link:
-      "https://github.com/Final-Year-Projects-KEC/Final-Code-With-Accuray-And-Graph-Metrics",
-    github:
-      "https://github.com/Final-Year-Projects-KEC/Final-Code-With-Accuray-And-Graph-Metrics",
+    link: "https://github.com/Final-Year-Projects-KEC/Final-Code-With-Accuray-And-Graph-Metrics",
+    github: "https://github.com/Final-Year-Projects-KEC/Final-Code-With-Accuray-And-Graph-Metrics",
     technologies: ["Python", "YOLOv8", "Ultralytics", "OpenCV", "Deep Learning", "Computer Vision"],
     features: [
       "Oriented object detection using YOLOv8-OBB",
       "Detection of multiple gear defect types (hp_cd, hp_cm, kp)",
       "Rotated bounding box and polygon-based visualization",
       "Real-time defect prediction on test images",
-      "Training and validation with precision, recall, F1-score, and mAP analysis",
-      "Automated overlay generation for defect localization",
+      "Training and validation with precision, recall, and mAP analysis",
     ],
     category: "Computer Vision / Deep Learning",
   },
@@ -233,55 +231,65 @@ const projects = [
       "Payment processing integration",
       "Application status tracking",
       "Administrative dashboards",
-      "Automated notifications and emails",
     ],
     category: "Web",
   },
 ];
 
 const ProjectsSection = () => {
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
-  const [selectedProject, setSelectedProject] = useState<(typeof projects)[0] | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
 
-  const chromaItems = useMemo(
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  const folderItems = useMemo(
     () =>
-      projects.map((project, index) => ({
+      projects.map((project) => ({
         image: project.image,
         title: project.title,
-        subtitle: project.description,
-        handle: project.technologies.slice(0, 3).join(" • "),
-        borderColor:
-          ["#3B82F6", "#10B981", "#F59E0B", "#EF4444", "#8B5CF6", "#06B6D4", "#D97706", "#14B8A6"][index % 8],
-        gradient:
-          [
-            "linear-gradient(145deg, #3B82F6, #000)",
-            "linear-gradient(180deg, #10B981, #000)",
-            "linear-gradient(165deg, #F59E0B, #000)",
-            "linear-gradient(195deg, #EF4444, #000)",
-            "linear-gradient(225deg, #8B5CF6, #000)",
-            "linear-gradient(135deg, #06B6D4, #000)",
-            "linear-gradient(145deg, #D97706, #000)",
-            "linear-gradient(160deg, #14B8A6, #000)",
-          ][index % 8],
-        url: project.link,
+        category: project.category,
         projectData: project,
       })),
     [],
   );
 
+  const handleItemClick = (item: any, _index: number) => {
+    const proj = item?.projectData || item;
+    if (proj && proj.title) {
+      setSelectedProject(proj);
+    }
+  };
+
   return (
-    <section id="projects" className="py-24 px-6" ref={ref}>
-      <div className="max-w-5xl mx-auto">
+    <section id="projects" className="py-24 px-4 sm:px-6 relative overflow-hidden" ref={ref}>
+      {/* Background ambient lighting */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] bg-terminal-green/5 blur-[140px] pointer-events-none -z-10 rounded-full" />
+
+      <div className="max-w-6xl mx-auto">
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
+          className="text-center sm:text-left"
         >
-          <p className="text-terminal-dim text-xs tracking-widest mb-2">
+          <p
+            className="text-terminal-dim text-xs tracking-widest mb-2 font-mono section-tag cursor-target inline-block"
+            data-cursor-label="SECTION: PROJECTS"
+          >
             <span className="text-terminal-green">~/</span>projects
           </p>
           <ScrollFloat
-            containerClassName="text-3xl md:text-4xl font-bold mb-2 text-foreground"
+            containerClassName="text-3xl md:text-5xl font-bold mb-3 text-foreground tracking-tight cursor-target"
+            data-cursor-label="FEATURED PROJECTS"
             animationDuration={1}
             ease="back.inOut(2)"
             scrollStart="center bottom+=50%"
@@ -290,28 +298,108 @@ const ProjectsSection = () => {
           >
             Featured Projects
           </ScrollFloat>
-          <p className="text-muted-foreground text-sm mb-10">
-            <span className="text-terminal-green">{projects.length}</span> projects — scroll to explore
+          <p className="text-muted-foreground text-sm max-w-2xl leading-relaxed">
+            Interactive 3D project folder —{" "}
+            <span className="text-terminal-green font-medium">click the folder</span> to spread papers,{" "}
+            <span className="text-foreground font-medium">drag documents</span> across the desk, and{" "}
+            <span className="text-terminal-green font-medium">click any paper</span> to launch the full-screen view.
           </p>
         </motion.div>
 
+        {/* 3D Folder Desk Area */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={inView ? { opacity: 1, scale: 1 } : {}}
+          transition={{ delay: 0.2 }}
+          className="relative min-h-[460px] md:min-h-[520px] flex flex-col items-center justify-center my-8 py-8 px-4 rounded-3xl border border-border/30 bg-gradient-to-b from-muted/15 via-background/60 to-muted/20 backdrop-blur-sm overflow-visible"
+        >
+          {/* Interactive 3D Folder Component */}
+          <div className="my-auto py-10 flex items-center justify-center relative z-10 w-full overflow-visible">
+            <Folder
+              label="Projects"
+              items={folderItems}
+              onItemClick={handleItemClick}
+              mode="flap"
+              variant="solid"
+              layout="spread"
+              color="#3d8bff"
+              paperColor="#ffffff"
+              tabPosition="right"
+              openOn="click"
+              size={isMobile ? 1.05 : 1.3}
+              frost={0.25}
+              tilt={0.5}
+              speed={1}
+              bounce={0.4}
+              peek
+              intro
+              draggable
+              zoomOnClick={false}
+              theme="dark"
+            />
+          </div>
+
+          {/* User Hint / Instruction */}
+          <div className="absolute bottom-4 flex items-center gap-2 text-xs font-mono text-muted-foreground/75 px-4 py-1.5 rounded-full bg-background/60 border border-border/30 backdrop-blur-md">
+            <span className="w-1.5 h-1.5 rounded-full bg-terminal-green animate-ping" />
+            <span>Click folder to open • Click any paper to view full card • Drag papers onto desk</span>
+          </div>
+        </motion.div>
+
+        {/* Quick Access Project Grid for All 11 Projects */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.15 }}
-          className="relative h-[430px] md:h-[460px]"
+          transition={{ delay: 0.3 }}
+          className="mt-12 space-y-4"
         >
-          <ChromaGrid
-            items={chromaItems}
-            radius={300}
-            damping={0.45}
-            fadeOut={0.6}
-            ease="power3.out"
-            onCardClick={(project) => setSelectedProject(project)}
-          />
+          <div className="flex items-center justify-between">
+            <h3
+              className="text-sm font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-2 cursor-target"
+              data-cursor-label="PROJECT DIRECTORY"
+            >
+              <Layers size={15} className="text-terminal-green" />
+              Quick Project Directory ({projects.length} Total)
+            </h3>
+            <span className="text-xs text-muted-foreground/60 font-mono">
+              Click any project to inspect
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {projects.map((proj, idx) => (
+              <button
+                key={idx}
+                onClick={() => setSelectedProject(proj)}
+                className="group p-3.5 rounded-xl border border-border/40 bg-muted/20 hover:bg-muted/50 hover:border-terminal-green/40 text-left transition-all duration-200 flex items-center gap-3.5"
+              >
+                <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 border border-border/40 bg-muted/40 relative">
+                  <img
+                    src={proj.image}
+                    alt={proj.title}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h4 className="text-sm font-semibold text-foreground truncate group-hover:text-terminal-green transition-colors">
+                    {proj.title}
+                  </h4>
+                  <p className="text-xs text-muted-foreground truncate">
+                    {proj.technologies.slice(0, 3).join(" • ")}
+                  </p>
+                </div>
+                <ExternalLink
+                  size={14}
+                  className="text-muted-foreground/40 group-hover:text-terminal-green group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0"
+                />
+              </button>
+            ))}
+          </div>
         </motion.div>
       </div>
 
+      {/* Full Screen Card Modal with Close Button */}
       <ProjectPreviewModal
         isOpen={selectedProject !== null}
         onClose={() => setSelectedProject(null)}

@@ -6,7 +6,7 @@ import { useGSAP } from '@gsap/react';
 
 gsap.registerPlugin(ScrollTrigger, GSAPSplitText, useGSAP);
 
-export interface SplitTextProps {
+export interface SplitTextProps extends React.HTMLAttributes<HTMLElement> {
     text: string;
     className?: string;
     delay?: number;
@@ -35,7 +35,8 @@ const SplitText: React.FC<SplitTextProps> = ({
     rootMargin = '-100px',
     textAlign = 'center',
     tag = 'p',
-    onLetterAnimationComplete
+    onLetterAnimationComplete,
+    ...rest
 }) => {
     const ref = useRef<HTMLParagraphElement>(null);
     const animationCompletedRef = useRef(false);
@@ -168,7 +169,7 @@ const SplitText: React.FC<SplitTextProps> = ({
         const Tag = (tag || 'p') as React.ElementType;
 
         return (
-            <Tag ref={ref} style={style} className={classes}>
+            <Tag ref={ref} style={style} className={classes} {...rest}>
                 {text}
             </Tag>
         );
