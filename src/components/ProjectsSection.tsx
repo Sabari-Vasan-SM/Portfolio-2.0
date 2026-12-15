@@ -7,6 +7,46 @@ import { Layers, ExternalLink } from "lucide-react";
 
 const projects: ProjectData[] = [
   {
+    title: "Fridayy — Zero-Rewrite MCP Bridge",
+    description:
+      "Local-first, zero-rewrite bridge that turns REST APIs, OpenAPI specs, and Node.js backends into secure AI-ready MCP tools for Claude, Cursor, ChatGPT, and Gemini.",
+    fullDescription:
+      "Fridayy is a local-first, zero-rewrite bridge that converts REST APIs, OpenAPI 3.0/3.1 & Swagger 2.0 specs, and Node.js backends into secure, AI-ready Model Context Protocol (MCP) tools. It features a 5-stage pipeline covering automated capability discovery, JSON Schema Draft-7 normalization, a 3-tier zero-trust risk engine (READ/WRITE/DESTRUCTIVE), zero-leak secret isolation, human-in-the-loop CLI review, and dual Stdio/SSE MCP transport with tamper-evident JSONL audit logging.",
+    image: "/fridayy_banner.png",
+    link: "https://fridayy.sabari.me/",
+    github: "https://github.com/Sabari-Vasan-SM/fridayy",
+    technologies: ["TypeScript", "Node.js", "MCP", "OpenAPI", "JSON Schema", "Stdio & SSE"],
+    features: [
+      "5-stage pipeline: Discovery → Schema Normalizer → Zero-Trust Security → CLI Review → MCP Server",
+      "Automated capability discovery from OpenAPI 3.0/3.1, Swagger 2.0, and Node.js route ASTs",
+      "3-tier zero-trust risk engine (READ, WRITE, DESTRUCTIVE) with human-in-the-loop approval",
+      "Zero-leak secret isolation via runtime environment variables",
+      "Dual transport MCP engine: local Stdio & remote SSE over HTTP",
+      "Sliding-window rate limiting and tamper-evident JSONL audit logs",
+    ],
+    category: "AI Integration / MCP Tooling",
+  },
+  {
+    title: "Athena — Project Intelligence for AI Coding",
+    description:
+      "Local-first, open-source project intelligence that turns any codebase into clear, evidence-backed knowledge and MCP tools for AI coding agents.",
+    fullDescription:
+      "Athena turns any codebase into honest, evidence-backed knowledge for AI coding agents like Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI, and Antigravity. Every finding is tagged with a certainty tier (FACT, DETECTED, INFERRED, UNKNOWN) and file/line receipts—never guessing. It generates modular .athena/ knowledge docs, runs a local AST & context engine across 10 language ecosystems, and serves a 12-tool read-only stdio MCP server with drift detection, diff review, and secret redaction.",
+    image: "/athena_banner.png",
+    link: "https://athena.sabari.me/",
+    github: "https://github.com/Sabari-Vasan-SM/athena",
+    technologies: ["TypeScript", "Node.js", "MCP", "AST Analysis", "AGENTS.md", "Local Web UI"],
+    features: [
+      "Evidence-backed findings with certainty tiers (FACT, DETECTED, INFERRED, UNKNOWN) & file/line receipts",
+      "Modular .athena/ knowledge base (12 docs) preserving manual developer rules",
+      "Local AST & task-aware context engine across 10 language ecosystems",
+      "Read-only stdio MCP server exposing 12 specialized tools for coding agents",
+      "100% local & privacy-first web UI (127.0.0.1) with automatic secret redaction",
+      "Drift detection, git-diff review, security audit dispatch, and GitHub Action CI",
+    ],
+    category: "AI Coding / Developer Tools",
+  },
+  {
     title: "Gloss Salon Management System",
     description:
       "Appointments, Billing, CRM, Inventory, Staff & Analytics — all in one beautifully simple platform for solo studios and multi-location salon chains.",

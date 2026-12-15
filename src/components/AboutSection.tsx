@@ -3,9 +3,18 @@ import { useRef, useState, useEffect } from "react";
 import ScrollFloat from "@/components/ScrollFloat";
 
 const interests = [
-  { title: "Cross-Platform Development (Android, iOS, Web & Desktop)", desc: "Creating seamless, high-performance applications with consistent user experiences and reliable backend systems." },
-  { title: "Agentic Coding", desc: "Using AI agents and tools like Claude Code CLI, Cursor, Windsurf, and GitHub Copilot to build faster, more efficient, and secure applications, along with creating custom agents for task automation." },
-  { title: "DevOps", desc: "Shipping faster by implementing CI/CD pipelines, automation, and monitoring for seamless workflows, along with containerization using Docker, configuring Nginx, and handling domain setup and deployment." },
+  {
+    title: "AI Integration, RAG & Orchestration",
+    desc: "Architecting production LLM integrations, Retrieval-Augmented Generation (RAG) pipelines, vector search, Model Context Protocol (MCP) servers, and multi-agent orchestration systems.",
+  },
+  {
+    title: "Forward Deployed Engineering (FDE) & Automation",
+    desc: "Bridging engineering and real-world impact through rapid prototyping, AI workflow automation, event-driven pipelines, and shipping reliable end-to-end systems directly into production.",
+  },
+  {
+    title: "Cross-Platform & DevOps Engineering",
+    desc: "Building scalable Web, Mobile, and Desktop apps backed by CI/CD pipelines, Docker, Nginx, cloud deployments, and agentic coding workflows with Claude Code, Cursor, and Windsurf.",
+  },
 ];
 
 type StatItem = {
@@ -101,13 +110,13 @@ const AboutSection = () => {
           </ScrollFloat>
           <div className="text-muted-foreground text-sm max-w-3xl mb-12 leading-relaxed space-y-4">
             <p>
-              I'm a Full Stack Developer, building and scaling applications end-to-end from clean, responsive user interfaces to reliable backend services.
+              I'm a Full Stack & AI Engineer operating with a Forward Deployed Engineer (FDE) mindset—building, integrating, and shipping production-ready AI and SaaS systems end-to-end, from responsive interfaces to resilient backend architectures.
             </p>
             <p>
-              I work hands-on across the stack, turning product ideas into production-ready features, optimizing performance, and shipping code that's meant to scale, not just "work."
+              My core focus spans AI integration, Retrieval-Augmented Generation (RAG), multi-agent orchestration, and AI workflow automation—turning complex domain data and business processes into reliable, observable, and scalable products.
             </p>
             <p>
-              I actively use AI as a development accelerator from design exploration and architecture planning to debugging, refactoring, and improving code quality. I treat AI as a tool, not a shortcut: it helps me move faster, think clearer, and focus more on real engineering problems.
+              Alongside building production AI systems, I leverage agentic engineering workflows and modern DevOps practices to move rapidly from discovery and architecture to live deployment—shipping software built to scale, not just "work."
             </p>
           </div>
         </motion.div>
@@ -121,7 +130,7 @@ const AboutSection = () => {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.15, duration: 0.5 }}
               onClick={() => setActiveInterest(i)}
-              className={`relative p-6 terminal-border cursor-none transition-all duration-300 ${activeInterest === i
+              className={`relative p-6 terminal-border cursor-pointer transition-all duration-300 ${activeInterest === i
                 ? "bg-terminal-green/5 border-terminal-green/40"
                 : "bg-card hover:bg-secondary/50"
                 }`}

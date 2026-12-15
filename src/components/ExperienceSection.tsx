@@ -3,7 +3,14 @@ import { useRef } from "react";
 import ScrollFloat from "@/components/ScrollFloat";
 
 const experiences = [
-  { role: "Full Stack Developer", company: "Harvee Designs", location: "Coimbatore", duration: "Currently", type: "Full Time" },
+  {
+    role: "Full Stack & AI Engineer (FDE)",
+    company: "Harvee Designs",
+    location: "Coimbatore",
+    duration: "Currently",
+    type: "Full Time",
+    summary: "Architecting and deploying AI-integrated SaaS products end-to-end—implementing RAG pipelines, multi-agent orchestration, AI workflow automation, and scalable full-stack systems.",
+  },
   { role: "Web Developer Intern", company: "InternPe", location: "Remote", duration: "1 Month", type: "Internship" },
   { role: "Internet Of Things", company: "Nxt Gen Instruments", location: "Erode", duration: "1 Month", type: "Internship" },
 ];
@@ -69,6 +76,9 @@ const ExperienceSection = () => {
                 </div>
                 <h3 className="text-base font-semibold text-foreground">{exp.role}</h3>
                 <p className="text-xs text-muted-foreground mt-1">{exp.company} · {exp.location}</p>
+                {exp.summary && (
+                  <p className="text-xs text-muted-foreground/80 mt-2 leading-relaxed">{exp.summary}</p>
+                )}
               </div>
             </motion.div>
           ))}

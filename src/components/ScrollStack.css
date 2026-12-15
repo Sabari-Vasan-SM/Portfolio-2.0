@@ -1,23 +1,55 @@
-.scroll-stack-scroller {
-    position: relative;
-    width: 100%;
-    overflow: visible;
+.scroll-stack {
+  position: relative;
+  width: 100%;
 }
 
-.scroll-stack-inner {
-    position: relative;
-    padding-bottom: 10rem;
+.scroll-stack--contained {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.scroll-stack__inner {
+  position: relative;
+  padding-inline: clamp(0.5rem, 3%, 2.5rem);
+  padding-top: 1rem;
+  padding-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.scroll-stack__slot {
+  position: sticky;
+  top: 1rem;
 }
 
 .scroll-stack-card {
-    position: sticky;
-    top: 12vh;
-    width: 100%;
-    backface-visibility: hidden;
-    transform-origin: top center;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 20rem;
+  padding: 2rem;
+  border-radius: 28px;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(0 0% 100% / 0.12);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.06),
+    0 -12px 40px -16px rgb(0 0 0 / 0.45),
+    0 24px 48px -24px rgb(0 0 0 / 0.55);
+  transform-origin: 50% 0;
+  will-change: transform;
+  overflow: hidden;
 }
 
-.scroll-stack-end {
-    height: 40vh;
-    width: 100%;
+.scroll-stack-card__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  opacity: var(--scroll-stack-dim, 0);
+  pointer-events: none;
+  z-index: 1;
 }

@@ -5,7 +5,7 @@ const FooterSection = () => (
         className="text-xs text-muted-foreground cursor-target px-3 py-1 rounded"
         data-cursor-label="PORTFOLIO 2.0"
       >
-        <span className="text-terminal-green">&copy;</span> 2025 SabariVasan. Built with passion.
+        <span className="text-terminal-green">&copy;</span> 2026 SabariVasan. Built with passion.
       </p>
     </div>
   </footer>

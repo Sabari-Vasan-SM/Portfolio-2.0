@@ -15,6 +15,19 @@ type SkillCategory = {
 
 const skillCategories: SkillCategory[] = [
   {
+    name: "AI & Orchestration",
+    badges: [
+      { name: "AI Integration", src: "https://img.shields.io/badge/AI_Integration-10A37F?style=for-the-badge&logo=openai&logoColor=white" },
+      { name: "RAG Pipelines", src: "https://img.shields.io/badge/RAG_Pipelines-0F172A?style=for-the-badge" },
+      { name: "AI Orchestration", src: "https://img.shields.io/badge/AI_Orchestration-4F46E5?style=for-the-badge" },
+      { name: "AI Automation", src: "https://img.shields.io/badge/AI_Automation-FF6D5A?style=for-the-badge&logo=n8n&logoColor=white" },
+      { name: "MCP (Model Context Protocol)", src: "https://img.shields.io/badge/MCP_Protocol-111111?style=for-the-badge&logo=anthropic&logoColor=white" },
+      { name: "LangChain & LangGraph", src: "https://img.shields.io/badge/LangChain_%2F_LangGraph-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" },
+      { name: "Agentic Workflows", src: "https://img.shields.io/badge/Agentic_Workflows-0EA5E9?style=for-the-badge" },
+      { name: "Vector Search & Embeddings", src: "https://img.shields.io/badge/Vector_Search-6366F1?style=for-the-badge" },
+    ],
+  },
+  {
     name: "Frontend",
     badges: [
       { name: "HTML5", src: "https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" },
@@ -45,6 +58,8 @@ const skillCategories: SkillCategory[] = [
       { name: "MongoDB", src: "https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white" },
       { name: "PostgreSQL", src: "https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" },
       { name: "Supabase", src: "https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" },
+      { name: "pgvector", src: "https://img.shields.io/badge/pgvector-336791?style=for-the-badge&logo=postgresql&logoColor=white" },
+      { name: "Redis", src: "https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" },
     ],
   },
   {
@@ -75,11 +90,11 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    name: "AI Tools",
+    name: "AI Models & Agents",
     badges: [
-      { name: "ChatGPT", src: "https://img.shields.io/badge/ChatGPT-10A37F?style=for-the-badge&logo=openai&logoColor=white" },
+      { name: "Claude / Claude Code", src: "https://img.shields.io/badge/Claude_%2F_Code-111111?style=for-the-badge&logo=anthropic&logoColor=white" },
+      { name: "OpenAI / GPT", src: "https://img.shields.io/badge/OpenAI_%2F_GPT-10A37F?style=for-the-badge&logo=openai&logoColor=white" },
       { name: "Gemini", src: "https://img.shields.io/badge/Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white" },
-      { name: "Claude", src: "https://img.shields.io/badge/Claude-111111?style=for-the-badge&logo=anthropic&logoColor=white" },
       { name: "DeepSeek", src: "https://img.shields.io/badge/DeepSeek-000000?style=for-the-badge" },
       { name: "Perplexity", src: "https://img.shields.io/badge/Perplexity-1FB6FF?style=for-the-badge" },
     ],
@@ -152,7 +167,7 @@ const SkillsSection = () => {
             <button
               key={i}
               onClick={() => setActiveTab(i)}
-              className={`px-3 py-1.5 text-xs tracking-wider transition-all cursor-none ${activeTab === i
+              className={`px-3 py-1.5 text-xs tracking-wider transition-all cursor-pointer ${activeTab === i
                 ? "bg-terminal-green/10 text-terminal-green terminal-border"
                 : "text-muted-foreground hover:text-foreground"
                 }`}
@@ -177,7 +192,7 @@ const SkillsSection = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: i * 0.05 }}
               whileHover={{ scale: 1.05, borderColor: "hsl(120 100% 50% / 0.5)" }}
-              className="terminal-border group flex min-h-[108px] flex-col items-center justify-center gap-3 bg-card p-4 text-center cursor-none"
+              className="terminal-border group flex min-h-[108px] flex-col items-center justify-center gap-3 bg-card p-4 text-center"
             >
               <img
                 src={badge.src}

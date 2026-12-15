@@ -9,43 +9,54 @@ const commandResponses: Record<string, string> = {
   about      — Quick intro
   skills     — Technical stack
   projects   — Featured projects
+  opensource — Open-source contributions
   experience — Career journey
   education  — Academic background
   contact    — Contact details
   social     — GitHub + LinkedIn
   clear      — Clear terminal`,
   about: `> SabariVasan
-  Role: Full Stack Developer
-  Focus: Web Development, Cloud, DevOps, AI Integration
+  Role: Full Stack & AI Engineer | Forward Deployed Engineer (FDE)
+  Focus: AI Integration, RAG, AI Orchestration, AI Automation, Cloud & DevOps
   Location: Erode, Tamil Nadu, India
-  Status: Open to full-time opportunities`,
+  Status: Building production AI & SaaS systems`,
   skills: `> Technical Skills:
+  AI & RAG:        RAG Pipelines, AI Integration, AI Orchestration, AI Automation, MCP, LangChain/LangGraph
+  FDE & Agents:    Multi-Agent Systems, Rapid Prototyping, End-to-End Production Delivery
   Frontend/Mobile: Flutter, React, Next.js, TypeScript, Tailwind CSS
-  Backend:   Node.js, Express, FastAPI, Python
-  Database:  MongoDB, PostgreSQL, Supabase
-  DevOps:    Docker, Jenkins, GitHub Actions
-  Cloud:     AWS, Vercel, Netlify, Render`,
-  projects: `> 11 Featured Projects:
-  01. Gloss — Salon Management System (iOS, Android & Web)
-  02. Customer Retention CRM — E-Commerce CRM Platform (Web & Android)
-  03. vasX UI — Flutter Widget Package (pub.dev)
-  04. Bike Buddy — Bike service platform
-  05. Password Saver — React Native password manager
-  06. Air Quality Monitor — IoT dashboard
-  07. Billventory — Retail management
-  08. E-Learning Platform — Online courses
-  09. Sport-Connect — Sports social network
-  10. Gear Fault Detection — YOLOv8 CV system
-  11. Admission Management — Student enrollment`,
+  Backend:         Node.js, Express, FastAPI, Python
+  Database:        MongoDB, PostgreSQL, Supabase, pgvector, Redis
+  DevOps & Cloud:  Docker, Nginx, Jenkins, GitHub Actions, AWS, Vercel`,
+  projects: `> 13 Featured Projects:
+  01. Fridayy — Zero-Rewrite MCP Bridge (fridayy.sabari.me)
+  02. Athena — Project Intelligence for AI Coding (athena.sabari.me)
+  03. Gloss — Salon Management System (iOS, Android & Web)
+  04. Customer Retention CRM — E-Commerce CRM Platform (Web & Android)
+  05. vasX UI — Flutter Widget Package (pub.dev)
+  06. Bike Buddy — Bike service platform
+  07. Password Saver — React Native password manager
+  08. Air Quality Monitor — IoT dashboard
+  09. Billventory — Retail management
+  10. E-Learning Platform — Online courses
+  11. Sport-Connect — Sports social network
+  12. Gear Fault Detection — YOLOv8 CV system
+  13. Admission Management — Student enrollment`,
+  opensource: `> Open-Source Contributions:
+  ● Echo Music (Android / Kotlin / Jetpack Compose) — 5 Merged PRs
+    YouTube Music PoToken/InnerTube sync, TrackMatcher, BottomSheet rotation, Enhanced LRC
+  ● Ente (ente/ente) — Merged PRs (#15334, #15441)
+    V8 OOM fix (347k+ files), macOS FileProvider upload fix, ML sync & Vitest/Flutter tests
+  ● SpartanPort (C++ / Vulkan) — 9 Merged PRs (#1434, #1418, #1420, #1417, #1419, #1324, #1323, #1325, #1101)
+    HDD shader cache prefetching, 75-80% CPU spike fix, 2GB VRAM/APU stability, MP3 audio fix`,
   experience: `> Professional Experience:
-  ● Full Stack Developer @ Harvee Designs (Current)
+  ● Full Stack & AI Engineer (FDE) @ Harvee Designs (Current)
   ● Web Developer Intern @ InternPe (1 month)
   ● IoT Intern @ Nxt Gen Instruments (1 month)`,
   education: `> Education:
-  ● B.Tech IT — Kongu Engineering College (6.81 CGPA)
-  ● Diploma Mechanical — Sakthi Inst. (85%)
-  ● HSLC — SVV Hr. Sec. School (85%)
-  ● SSLC — Govt Boys Hr. Sec. School (68%)`,
+  ● B.Tech IT — Kongu Engineering College (2025 · 6.81 CGPA)
+  ● Diploma Mechanical — Sakthi Inst. (2023 · 85%)
+  ● HSLC — SVV Hr. Sec. School (2021 · 85%)
+  ● SSLC — Govt Boys Hr. Sec. School (2019 · 68%)`,
   contact: `> Contact Info:
   Email: sabarivasan1239@gmail.com
   Phone: +91 9677465071
@@ -184,7 +195,7 @@ const TerminalSection = () => {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleCommand(input)}
               placeholder="type a command..."
-              className="flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground/40 cursor-none"
+              className="flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground/40"
               autoFocus={false}
             />
           </div>

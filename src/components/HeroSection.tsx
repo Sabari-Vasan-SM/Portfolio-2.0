@@ -10,11 +10,12 @@ import TextType from "@/components/TextType";
 import SplitText from "@/components/SplitText";
 
 const roles = [
-  "Full Stack Developer",
-  "AI Agentic Coding",
+  "Forward Deployed Engineer (FDE)",
+  "Full Stack & AI Engineer",
+  "AI Orchestration & Agents",
+  "RAG & AI Integration",
+  "AI Automation Architect",
   "From Idea → Production",
-  "Backend Tinkerer",
-  "Cross-Platform Builder",
 ];
 
 const HeroSection = () => {
@@ -98,7 +99,7 @@ const HeroSection = () => {
             {/* Typing role */}
             <div
               className="text-xl md:text-2xl mb-2 h-10 flex items-center justify-start cursor-target w-fit"
-              data-cursor-label="ROLE: FULL STACK"
+              data-cursor-label="ROLE: FDE & AI"
             >
               <TextType
                 text={roles}
@@ -120,7 +121,7 @@ const HeroSection = () => {
               <motion.button
                 onClick={() => window.open(resumeFile, "_blank", "noopener,noreferrer")}
                 data-cursor-label="VIEW RESUME"
-                className="group relative px-8 py-3 terminal-border text-terminal-green text-sm tracking-widest uppercase overflow-hidden cursor-none"
+                className="group relative px-8 py-3 terminal-border text-terminal-green text-sm tracking-widest uppercase overflow-hidden cursor-pointer"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -136,14 +137,14 @@ const HeroSection = () => {
               <motion.button
                 onClick={() => setShowLanyardPopup(true)}
                 data-cursor-label="VIEW ID CARD"
-                className="group relative px-8 py-3 terminal-border text-muted-foreground text-sm tracking-widest uppercase overflow-hidden cursor-none"
+                className="group relative px-8 py-3 terminal-border text-muted-foreground text-sm tracking-widest uppercase overflow-hidden cursor-pointer"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
                 <span className="absolute inset-0 bg-terminal-green/0 group-hover:bg-terminal-green/5 transition-colors duration-300" />
                 <span className="relative flex items-center gap-2">
                   <span className="text-terminal-dim">[</span>
-                  Full Stack Dev
+                  FDE & AI Engineer
                   <span className="text-terminal-dim">]</span>
                 </span>
               </motion.button>
@@ -213,7 +214,7 @@ const HeroSection = () => {
               <button
                 type="button"
                 onClick={() => setShowLanyardPopup(false)}
-                className="absolute -right-2 -top-3 z-20 h-9 w-9 rounded-full border border-white/30 bg-zinc-900/95 text-zinc-100 shadow-[0_0_16px_rgba(255,255,255,0.2)] transition-colors hover:border-white/70 cursor-none"
+                className="absolute -right-2 -top-3 z-20 h-9 w-9 rounded-full border border-white/30 bg-zinc-900/95 text-zinc-100 shadow-[0_0_16px_rgba(255,255,255,0.2)] transition-colors hover:border-white/70 cursor-pointer"
                 aria-label="Close full stack card"
               >
                 x

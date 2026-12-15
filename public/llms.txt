@@ -1,0 +1,33 @@
+# Sabarivasan SM — Full Stack & AI Engineer (Forward Deployed Engineer)
+
+> Portfolio of Sabarivasan SM (`https://sabari.me/`), a Full Stack & AI Engineer operating with a Forward Deployed Engineer (FDE) mindset in India. Specializes in AI integration, Retrieval-Augmented Generation (RAG), multi-agent AI orchestration, AI workflow automation, Model Context Protocol (MCP) tooling, and end-to-end SaaS & cross-platform engineering.
+
+## Core Expertise
+- **AI & Orchestration**: AI Integration, RAG Pipelines, Vector Search (`pgvector`), Multi-Agent AI Orchestration, AI Workflow Automation, Model Context Protocol (MCP), LangChain, LangGraph, Agentic Coding Workflows.
+- **Forward Deployed Engineering (FDE)**: Rapid discovery-to-production delivery, customer-facing technical architecture, automated CI/CD, observability, and resilient cloud deployment.
+- **Full Stack & Mobile**: TypeScript, React, Next.js, Flutter, React Native, Node.js, Express, FastAPI, Python, PostgreSQL, MongoDB, Supabase, Redis, Docker, Nginx, GitHub Actions, AWS.
+
+## Flagship AI & Developer Tools
+- [Fridayy — Zero-Rewrite MCP Bridge](https://fridayy.sabari.me/): Local-first bridge converting REST APIs, OpenAPI 3.0/3.1 & Swagger 2.0 specs, and Node.js backends into secure MCP tools with a 3-tier zero-trust risk engine, secret isolation, and Stdio/SSE transport. ([GitHub](https://github.com/Sabari-Vasan-SM/fridayy))
+- [Athena — Project Intelligence for AI Coding](https://athena.sabari.me/): Local-first, open-source CLI and 12-tool read-only MCP server turning any codebase into evidence-backed knowledge (`FACT`, `DETECTED`, `INFERRED`, `UNKNOWN`) for Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI, and Antigravity. ([GitHub](https://github.com/Sabari-Vasan-SM/athena))
+
+## Selected Full Stack, Mobile & IoT Projects
+- [Gloss Salon Management System](https://gloss.propelbees.com/): Cross-platform SaaS (iOS, Android, Web) for salon appointments, POS billing, CRM, inventory, and analytics.
+- [E-Commerce Customer Retention CRM](https://iq.propelbees.com/): Multi-store retention & journey analytics CRM for Web & Android.
+- [vasX UI](https://pub.dev/packages/vasx_ui): Production Flutter UI widget package on `pub.dev`.
+- [Billventory](https://billventory.vasan.tech/), [Bike Buddy](https://cartrabbit-alpha.vercel.app/), [Password Saver](https://github.com/Sabari-Vasan-SM/PasswordSaver), [Gear Fault Detection System (YOLOv8-OBB)](https://github.com/Final-Year-Projects-KEC/Final-Code-With-Accuray-And-Graph-Metrics).
+
+## Open Source Contributions
+- **Echo Music** (`Android / Kotlin / Jetpack Compose` — 5 Merged PRs): YouTube Music PoToken/InnerTube history sync, shared `TrackMatcher` with unit tests, Jetpack Compose `BottomSheet` state/rotation fix, Enhanced LRC word-sync & `{agent}` tag parsing.
+- **Ente (`ente/ente`)**: Eliminated V8 OOM crash on 347k+ files ([PR #15334](https://github.com/ente/ente/pull/15334)), fixed macOS FileProvider upload failures ([PR #15441](https://github.com/ente/ente/pull/15441)), fixed ~1 GB/hr redundant IndexedDB ML sync writes, `ffmpeg.wasm` crash recovery, and Android trash-sync re-upload loop with Vitest & Flutter tests.
+- **SpartanPort (`C++ / Vulkan` — 9 Merged PRs)**: HDD shader cache sequential prefetching (`#1434`), 75–80% CPU spike & startup freeze fixes (`#1418`, `#1420`, `#1417`), 2 GB VRAM / APU stability (`#1419`, `#1324`, `#1323`, `#1325`), and MP3 audio decoding fix (`#1101`).
+
+## Experience & Education
+- **Full Stack & AI Engineer (FDE)** at Harvee Designs, Coimbatore (Current, Full Time)
+- **B.Tech in Information Technology**, Kongu Engineering College (2025)
+
+## Contact & Links
+- Website: https://sabari.me/
+- Email: sabarivasan1239@gmail.com
+- GitHub: https://github.com/Sabari-Vasan-SM
+- LinkedIn: https://www.linkedin.com/in/sabarivasan-s-m-b10229255/

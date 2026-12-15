@@ -1,7 +1,7 @@
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useMemo, useRef, useState, useEffect } from "react";
 import ScrollFloat from "@/components/ScrollFloat";
-import Stack from "@/components/Stack";
+import ScrollStack, { ScrollStackItem } from "@/components/ScrollStack";
 import { X } from "lucide-react";
 import CarouselTravelCards from "@/components/CarouselTravelCards";
 
@@ -160,14 +160,6 @@ const CertificationsSection = () => {
     };
   }, [selectedImage]);
 
-  const handleAllCardsViewed = () => {
-    if (window.innerWidth < 768) {
-      setTimeout(() => {
-        document.getElementById("terminal")?.scrollIntoView({ behavior: "smooth" });
-      }, 600);
-    }
-  };
-
   const certificationCards = useMemo(
     () =>
       certificationsData.map((cert) => ({
@@ -178,44 +170,6 @@ const CertificationsSection = () => {
         image: cert.image,
         description: cert.description,
       })),
-    [],
-  );
-
-  const achievementCards = useMemo(
-    () =>
-      achievements.map((a, index) => (
-        <div key={`${a.title}-${index}`} className="h-full w-full bg-card p-6 md:p-8 flex flex-col relative">
-          {/* Small Image - Top Right Corner */}
-          <div
-            className="absolute top-4 right-4 w-20 h-20 rounded-lg overflow-hidden border border-terminal-dim/20 cursor-pointer hover:border-terminal-green/50 transition-all hover:shadow-lg hover:shadow-terminal-green/20"
-            onClick={() => setSelectedImage(a.image)}
-          >
-            <img
-              src={a.image}
-              alt={a.title}
-              className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
-            />
-          </div>
-
-          {/* Content */}
-          <div className="flex-1 space-y-3 pr-4">
-            <p className="text-[10px] text-terminal-dim tracking-widest uppercase mb-2">Recognition - Year</p>
-            <p className="text-2xl font-bold text-terminal-green text-glow">{a.date}</p>
-
-            <p className="text-[10px] px-2 py-1 inline-block bg-terminal-amber/10 text-terminal-amber tracking-widest uppercase font-semibold rounded">
-              {a.type}
-            </p>
-
-            <h3 className="text-base md:text-lg font-semibold text-foreground">{a.title}</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">{a.description}</p>
-          </div>
-
-          <div className="mt-5 pt-3 border-t border-border/60">
-            <p className="text-[10px] text-terminal-dim tracking-widest uppercase mb-1">Achievement Type</p>
-            <p className="text-xs text-terminal-green font-medium capitalize">{a.type}</p>
-          </div>
-        </div>
-      )),
     [],
   );
 
@@ -272,18 +226,47 @@ const CertificationsSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.45 }}
-          className="mx-auto h-[420px] w-full max-w-2xl"
+          className="mx-auto w-full max-w-3xl"
         >
-          <Stack
-            randomRotation={false}
-            sensitivity={200}
-            sendToBackOnClick
-            cards={achievementCards}
-            autoplay={false}
-            autoplayDelay={3000}
-            pauseOnHover={false}
-            onAllCardsViewed={handleAllCardsViewed}
-          />
+          <ScrollStack contained={false} baseTop={96}>
+            {achievements.map((a, index) => (
+              <ScrollStackItem key={`${a.title}-${index}`}>
+                <div className="flex h-full flex-col justify-between gap-4 pr-24 relative">
+                  {/* Thumbnail - Top Right */}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedImage(a.image)}
+                    className="absolute top-0 right-0 w-20 h-20 rounded-xl overflow-hidden border border-terminal-dim/30 cursor-pointer hover:border-terminal-green/60 transition-all hover:shadow-lg hover:shadow-terminal-green/20"
+                    aria-label={`Preview ${a.title}`}
+                  >
+                    <img
+                      src={a.image}
+                      alt={a.title}
+                      className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                    />
+                  </button>
+
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-3">
+                      <span className="text-2xl font-bold text-terminal-green text-glow">{a.date}</span>
+                      <span className="text-[10px] px-2 py-1 bg-terminal-amber/10 text-terminal-amber tracking-widest uppercase font-semibold rounded">
+                        {a.type}
+                      </span>
+                    </div>
+                    <h3 className="text-lg md:text-xl font-semibold text-foreground">{a.title}</h3>
+                    <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">{a.description}</p>
+                  </div>
+
+                  <div className="pt-3 border-t border-border/60 flex items-center justify-between text-xs">
+                    <span className="text-[10px] text-terminal-dim tracking-widest uppercase">
+                      Achievement Type
+                    </span>
+                    <span className="text-terminal-green font-medium capitalize">{a.type}</span>
+                  </div>
+                </div>
+              </ScrollStackItem>
+            ))}
+          </ScrollStack>
         </motion.div>
 
         {/* Image Modal Popup */}
