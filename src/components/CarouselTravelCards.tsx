@@ -213,9 +213,18 @@ export const CarouselTravelCards: React.FC<CarouselTravelCardsProps> = ({
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 12, scale: 0.98 }}
                             transition={{ duration: 0.22 }}
-                            className="relative w-full max-w-4xl rounded-2xl bg-zinc-950 border border-zinc-700 overflow-hidden"
+                            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-zinc-950 border border-zinc-700"
                             onClick={(event) => event.stopPropagation()}
                         >
+                            <button
+                                type="button"
+                                onClick={() => setSelectedCertificate(null)}
+                                className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-zinc-900/90 hover:bg-zinc-800 text-white border border-white/25 shadow-lg flex items-center justify-center transition-colors cursor-pointer"
+                                aria-label="Close certificate details"
+                            >
+                                <X size={18} />
+                            </button>
+
                             <div className="grid grid-cols-1 md:grid-cols-2">
                                 <div className="bg-white p-4 md:p-6 flex items-center justify-center">
                                     <img
@@ -238,14 +247,6 @@ export const CarouselTravelCards: React.FC<CarouselTravelCardsProps> = ({
                                     ) : null}
                                 </div>
                             </div>
-
-                            <button
-                                onClick={() => setSelectedCertificate(null)}
-                                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
-                                aria-label="Close certificate details"
-                            >
-                                <X size={18} />
-                            </button>
                         </motion.div>
                     </motion.div>
                 )}

@@ -194,6 +194,11 @@ const AccordionGallery = ({
   };
 
   const handleClick = (i: number, e: MouseEvent<HTMLElement>) => {
+    if (trigger === "click") {
+      e.preventDefault();
+      setActive(i);
+      return;
+    }
     if (i !== active) {
       e.preventDefault();
       setActive(i);

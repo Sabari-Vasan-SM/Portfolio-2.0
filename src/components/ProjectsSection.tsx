@@ -310,9 +310,9 @@ const ProjectsSection = () => {
   };
 
   return (
-    <section id="projects" className="py-24 px-4 sm:px-6 relative overflow-hidden" ref={ref}>
+    <section id="projects" className="py-16 md:py-24 px-4 sm:px-6 relative overflow-hidden" ref={ref}>
       {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] bg-terminal-green/5 blur-[140px] pointer-events-none -z-10 rounded-full" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] bg-terminal-green/5 blur-[140px] pointer-events-none -z-10 rounded-full transform-gpu" />
 
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
@@ -406,12 +406,12 @@ const ProjectsSection = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-rows-2 grid-flow-col auto-cols-[80%] gap-2.5 overflow-x-auto snap-x snap-mandatory pb-2 sm:grid-rows-none sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-2 lg:grid-cols-3 sm:gap-3 sm:overflow-visible sm:pb-0">
             {projects.map((proj, idx) => (
               <button
                 key={idx}
                 onClick={() => setSelectedProject(proj)}
-                className="group p-3.5 rounded-xl border border-border/40 bg-muted/20 hover:bg-muted/50 hover:border-terminal-green/40 text-left transition-all duration-200 flex items-center gap-3.5"
+                className="snap-start group p-3 sm:p-3.5 rounded-xl border border-border/40 bg-muted/20 hover:bg-muted/50 hover:border-terminal-green/40 text-left transition-all duration-200 flex items-center gap-3.5"
               >
                 <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 border border-border/40 bg-muted/40 relative">
                   <img

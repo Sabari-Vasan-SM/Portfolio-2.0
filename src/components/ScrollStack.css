@@ -53,3 +53,16 @@
   pointer-events: none;
   z-index: 1;
 }
+
+@media (max-width: 640px) {
+  .scroll-stack__inner {
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .scroll-stack-card {
+    min-height: 14.5rem;
+    padding: 1.35rem;
+    border-radius: 20px;
+  }
+}

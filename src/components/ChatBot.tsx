@@ -50,7 +50,7 @@ const ChatBot = () => {
       {/* Toggle button */}
       <motion.button
         onClick={() => setOpen(!open)}
-        className="fixed bottom-6 right-6 z-50 w-12 h-12 terminal-border bg-card flex items-center justify-center cursor-pointer hover:border-terminal-green/50 transition-colors"
+        className="fixed bottom-[76px] right-4 md:bottom-6 md:right-6 z-50 w-11 h-11 md:w-12 md:h-12 terminal-border bg-card flex items-center justify-center cursor-pointer hover:border-terminal-green/50 transition-colors"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         animate={{ boxShadow: open ? "none" : "0 0 15px hsl(0 0% 100% / 0.1)" }}
@@ -69,7 +69,7 @@ const ChatBot = () => {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-20 right-6 z-50 w-80 max-h-96 terminal-border bg-card flex flex-col overflow-hidden"
+            className="fixed bottom-[132px] right-4 md:bottom-20 md:right-6 z-50 w-80 max-h-96 terminal-border bg-card flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="px-4 py-3 border-b border-border flex items-center gap-2">

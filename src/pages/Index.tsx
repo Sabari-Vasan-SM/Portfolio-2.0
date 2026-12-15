@@ -27,7 +27,7 @@ const Index = () => {
 
   return (
     <div className="relative min-h-screen overflow-x-clip">
-      <div className="fixed inset-0 z-0 pointer-events-none">
+      <div className="fixed inset-0 z-0 pointer-events-none transform-gpu">
         <DotGrid
           dotSize={5}
           gap={16}
@@ -50,14 +50,14 @@ const Index = () => {
         {/* Stepped Top & Bottom Screen Blur (subtle progressive steps) */}
         <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-30">
           {[
-            { height: "h-28", blur: "1px", mask: "linear-gradient(to bottom, black 0%, transparent 100%)" },
-            { height: "h-20", blur: "2px", mask: "linear-gradient(to bottom, black 0%, transparent 100%)" },
-            { height: "h-12", blur: "3.5px", mask: "linear-gradient(to bottom, black 0%, transparent 100%)" },
-            { height: "h-7", blur: "5px", mask: "linear-gradient(to bottom, black 0%, transparent 100%)" },
+            { height: "h-28", blur: "1px", mask: "linear-gradient(to bottom, black 0%, transparent 100%)", desktopOnly: false },
+            { height: "h-20", blur: "2px", mask: "linear-gradient(to bottom, black 0%, transparent 100%)", desktopOnly: true },
+            { height: "h-12", blur: "3.5px", mask: "linear-gradient(to bottom, black 0%, transparent 100%)", desktopOnly: false },
+            { height: "h-7", blur: "5px", mask: "linear-gradient(to bottom, black 0%, transparent 100%)", desktopOnly: true },
           ].map((step, i) => (
             <div
               key={`top-blur-${i}`}
-              className={`absolute inset-x-0 top-0 ${step.height}`}
+              className={`absolute inset-x-0 top-0 ${step.height}${step.desktopOnly ? " hidden md:block" : ""}`}
               style={{
                 backdropFilter: `blur(${step.blur})`,
                 WebkitBackdropFilter: `blur(${step.blur})`,
@@ -71,14 +71,14 @@ const Index = () => {
 
         <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 bottom-0 z-30">
           {[
-            { height: "h-40", blur: "1px", mask: "linear-gradient(to top, black 0%, transparent 100%)" },
-            { height: "h-28", blur: "2px", mask: "linear-gradient(to top, black 0%, transparent 100%)" },
-            { height: "h-20", blur: "3.5px", mask: "linear-gradient(to top, black 0%, transparent 100%)" },
-            { height: "h-10", blur: "5px", mask: "linear-gradient(to top, black 0%, transparent 100%)" },
+            { height: "h-40", blur: "1px", mask: "linear-gradient(to top, black 0%, transparent 100%)", desktopOnly: false },
+            { height: "h-28", blur: "2px", mask: "linear-gradient(to top, black 0%, transparent 100%)", desktopOnly: true },
+            { height: "h-20", blur: "3.5px", mask: "linear-gradient(to top, black 0%, transparent 100%)", desktopOnly: false },
+            { height: "h-10", blur: "5px", mask: "linear-gradient(to top, black 0%, transparent 100%)", desktopOnly: true },
           ].map((step, i) => (
             <div
               key={`bottom-blur-${i}`}
-              className={`absolute inset-x-0 bottom-0 ${step.height}`}
+              className={`absolute inset-x-0 bottom-0 ${step.height}${step.desktopOnly ? " hidden md:block" : ""}`}
               style={{
                 backdropFilter: `blur(${step.blur})`,
                 WebkitBackdropFilter: `blur(${step.blur})`,
@@ -90,7 +90,7 @@ const Index = () => {
           <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-background/45 to-transparent" />
         </div>
 
-        <div aria-hidden="true" className="pointer-events-none fixed inset-y-0 right-0 z-30">
+        <div aria-hidden="true" className="pointer-events-none fixed inset-y-0 right-0 z-30 hidden md:block">
           {[
             { width: "w-14", blur: "1px", mask: "linear-gradient(to left, black 0%, transparent 100%)" },
             { width: "w-10", blur: "2px", mask: "linear-gradient(to left, black 0%, transparent 100%)" },

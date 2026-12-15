@@ -48,15 +48,13 @@ const HeroSection = () => {
         >
           <div className="text-left">
             {/* Status badge */}
-            <motion.div
+            <div
               className="inline-flex items-center gap-2 px-4 py-1.5 mb-8 terminal-border rounded-full cursor-target"
               data-cursor-label="AVAILABLE FOR HIRE"
-              animate={{ boxShadow: ["0 0 5px hsl(0 0% 100% / 0.1)", "0 0 15px hsl(0 0% 100% / 0.25)", "0 0 5px hsl(0 0% 100% / 0.1)"] }}
-              transition={{ duration: 2, repeat: Infinity }}
             >
               <span className="w-2 h-2 rounded-full bg-terminal-green animate-blink" />
               <span className="text-xs text-terminal-green tracking-widest uppercase">Available for Hire</span>
-            </motion.div>
+            </div>
 
             <div className="mb-4 mt-2 hidden md:block">
               <SplitText

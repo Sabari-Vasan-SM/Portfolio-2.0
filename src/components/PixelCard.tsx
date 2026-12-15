@@ -253,8 +253,9 @@ export default function PixelCard({
       const rect = container.getBoundingClientRect();
       const width = Math.max(1, Math.round(rect.width));
       const height = Math.max(1, Math.round(rect.height));
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      const key = [width, height, ratio, s.gap, s.pixelSize, s.colors.join(",")].join("|");
+      const effectiveGap = width < 640 ? Math.max(s.gap, 8) : s.gap;
+      const ratio = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.5 : 2);
+      const key = [width, height, ratio, effectiveGap, s.pixelSize, s.colors.join(",")].join("|");
       if (key === state.key) return;
       state.key = key;
       state.width = width;
@@ -263,10 +264,10 @@ export default function PixelCard({
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
 
-      const columns = Math.floor((width - 1) / s.gap) + 1;
-      const rows = Math.floor((height - 1) / s.gap) + 1;
-      const offsetX = (width - (columns - 1) * s.gap) / 2;
-      const offsetY = (height - (rows - 1) * s.gap) / 2;
+      const columns = Math.floor((width - 1) / effectiveGap) + 1;
+      const rows = Math.floor((height - 1) / effectiveGap) + 1;
+      const offsetX = (width - (columns - 1) * effectiveGap) / 2;
+      const offsetY = (height - (rows - 1) * effectiveGap) / 2;
       const count = columns * rows;
       const previous = state.presence;
       state.count = count;
@@ -282,8 +283,8 @@ export default function PixelCard({
       let i = 0;
       for (let column = 0; column < columns; column++) {
         for (let row = 0; row < rows; row++) {
-          state.x[i] = offsetX + column * s.gap;
-          state.y[i] = offsetY + row * s.gap;
+          state.x[i] = offsetX + column * effectiveGap;
+          state.y[i] = offsetY + row * effectiveGap;
           state.tint[i] = Math.floor(Math.random() * s.colors.length);
           state.size[i] = s.pixelSize * (0.25 + Math.random() * 0.75);
           state.phase[i] = Math.random() * Math.PI * 2;

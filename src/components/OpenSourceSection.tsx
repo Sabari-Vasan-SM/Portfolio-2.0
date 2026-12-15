@@ -3,6 +3,7 @@ import { useMemo, useRef, useState } from "react";
 import { ExternalLink, GitPullRequest } from "lucide-react";
 import ScrollFloat from "@/components/ScrollFloat";
 import AccordionGallery, { type AccordionGalleryItem } from "@/components/AccordionGallery";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 type PrLink = {
   label: string;
@@ -123,6 +124,7 @@ const OpenSourceSection = () => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const [activeIndex, setActiveIndex] = useState(1);
+  const isMobile = useIsMobile();
 
   const galleryItems: AccordionGalleryItem[] = useMemo(
     () =>
@@ -138,7 +140,7 @@ const OpenSourceSection = () => {
   const activeItem = contributions[activeIndex] ?? contributions[0];
 
   return (
-    <section id="open-source" className="py-24 px-6" ref={ref}>
+    <section id="open-source" className="py-16 md:py-24 px-6" ref={ref}>
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -177,7 +179,7 @@ const OpenSourceSection = () => {
             items={galleryItems}
             defaultIndex={1}
             expandRatio={0.52}
-            trigger="hover"
+            trigger={isMobile ? "click" : "hover"}
             accentColor="#ffffff"
             overlayColor="#0b0b0c"
             textColor="#ffffff"

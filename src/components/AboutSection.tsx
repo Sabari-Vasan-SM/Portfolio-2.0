@@ -84,7 +84,7 @@ const AboutSection = () => {
   const [activeInterest, setActiveInterest] = useState(0);
 
   return (
-    <section id="about" className="py-24 px-6 relative">
+    <section id="about" className="py-16 md:py-24 px-6 relative">
       <div className="max-w-5xl mx-auto" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -121,8 +121,8 @@ const AboutSection = () => {
           </div>
         </motion.div>
 
-        {/* Interest cards as toggles */}
-        <div className="grid md:grid-cols-3 gap-4 mb-16">
+        {/* Interest cards as toggles (horizontal swipe on mobile) */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 mb-12 md:grid md:grid-cols-3 md:gap-4 md:pb-0 md:mb-16 md:overflow-visible">
           {interests.map((item, i) => (
             <motion.div
               key={i}
@@ -130,7 +130,7 @@ const AboutSection = () => {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.15, duration: 0.5 }}
               onClick={() => setActiveInterest(i)}
-              className={`relative p-6 terminal-border cursor-pointer transition-all duration-300 ${activeInterest === i
+              className={`snap-start shrink-0 w-[82%] sm:w-[68%] md:w-auto relative p-5 md:p-6 terminal-border cursor-pointer transition-all duration-300 ${activeInterest === i
                 ? "bg-terminal-green/5 border-terminal-green/40"
                 : "bg-card hover:bg-secondary/50"
                 }`}

@@ -27,7 +27,7 @@ const ExperienceSection = () => {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="experience" className="py-24 px-6" ref={ref}>
+    <section id="experience" className="py-16 md:py-24 px-6" ref={ref}>
       <div className="max-w-5xl mx-auto">
         {/* Experience */}
         <motion.div initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}}>
@@ -104,7 +104,7 @@ const ExperienceSection = () => {
         <div className="relative mx-auto max-w-5xl">
           <div className="absolute left-1/2 top-2 bottom-2 hidden w-px -translate-x-1/2 bg-gradient-to-b from-terminal-green/80 via-terminal-cyan/60 to-terminal-green/50 md:block" />
 
-          <div className="space-y-6 md:space-y-10">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 md:block md:space-y-10 md:pb-0 md:overflow-visible">
             {education.map((edu, i) => {
               const leftAligned = i % 2 === 0;
 
@@ -114,7 +114,7 @@ const ExperienceSection = () => {
                   initial={{ opacity: 0, y: 15 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: 0.4 + i * 0.1 }}
-                  className="relative md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-6"
+                  className="snap-start shrink-0 w-[78%] sm:w-[58%] md:w-auto relative md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-6"
                 >
                   <div
                     className={`w-full md:max-w-sm ${leftAligned

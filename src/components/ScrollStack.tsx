@@ -70,7 +70,6 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
 
       card.style.transform = `scale(${scale.toFixed(4)})`;
       card.style.setProperty("--scroll-stack-dim", dim.toFixed(3));
-      slot.style.top = `${stickyTop}px`;
     });
   }, [baseTop, contained, dimStep, items.length, scaleStep, stackGap]);
 

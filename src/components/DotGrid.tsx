@@ -50,7 +50,7 @@ const DotGrid: React.FC<DotGridProps> = ({
     const wrapperRef = useRef<HTMLDivElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const dotsRef = useRef<Dot[]>([]);
-    const rectRef = useRef({ left: 0, top: 0 });
+    const rectRef = useRef({ left: 0, top: 0, width: 0, height: 0 });
     const pointerRef = useRef({ x: -9999, y: -9999 });
     const activeAnimCountRef = useRef(0);
     const lastMoveTimeRef = useRef(0);
@@ -70,6 +70,13 @@ const DotGrid: React.FC<DotGridProps> = ({
 
         const { x: px, y: py } = pointerRef.current;
         const proximitySq = proximity * proximity;
+        const radius = dotSize / 2;
+        const twoPi = Math.PI * 2;
+
+        // Batch all base-color dots into a single path/draw call for 60fps+ performance
+        ctx.beginPath();
+        ctx.fillStyle = baseColor;
+        const nearDots: { ox: number; oy: number; dsq: number }[] = [];
 
         for (const dot of dotsRef.current) {
             const ox = dot.cx + dot.xOffset;
@@ -79,19 +86,24 @@ const DotGrid: React.FC<DotGridProps> = ({
             const dy = dot.cy - py;
             const dsq = dx * dx + dy * dy;
 
-            let color = baseColor;
-
             if (dsq <= proximitySq) {
-                const t = 1 - Math.sqrt(dsq) / proximity;
-                const r = Math.round(baseRgb.r + (activeRgb.r - baseRgb.r) * t);
-                const g = Math.round(baseRgb.g + (activeRgb.g - baseRgb.g) * t);
-                const b = Math.round(baseRgb.b + (activeRgb.b - baseRgb.b) * t);
-                color = `rgb(${r}, ${g}, ${b})`;
+                nearDots.push({ ox, oy, dsq });
+            } else {
+                ctx.moveTo(ox + radius, oy);
+                ctx.arc(ox, oy, radius, 0, twoPi);
             }
+        }
+        ctx.fill();
 
+        // Draw only the few dots near the pointer with individual interpolated colors
+        for (const nd of nearDots) {
+            const t = 1 - Math.sqrt(nd.dsq) / proximity;
+            const r = Math.round(baseRgb.r + (activeRgb.r - baseRgb.r) * t);
+            const g = Math.round(baseRgb.g + (activeRgb.g - baseRgb.g) * t);
+            const b = Math.round(baseRgb.b + (activeRgb.b - baseRgb.b) * t);
             ctx.beginPath();
-            ctx.fillStyle = color;
-            ctx.arc(ox, oy, dotSize / 2, 0, Math.PI * 2);
+            ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+            ctx.arc(nd.ox, nd.oy, radius, 0, twoPi);
             ctx.fill();
         }
     }, [proximity, dotSize, baseColor, baseRgb, activeRgb]);
@@ -118,9 +130,16 @@ const DotGrid: React.FC<DotGridProps> = ({
         if (!wrap || !canvas) return;
 
         const rect = wrap.getBoundingClientRect();
-        rectRef.current = { left: rect.left, top: rect.top };
         const { width, height } = rect;
-        const dpr = window.devicePixelRatio || 1;
+        if (
+            rectRef.current.width === width &&
+            Math.abs(rectRef.current.height - height) < 120 &&
+            dotsRef.current.length > 0
+        ) {
+            return;
+        }
+        rectRef.current = { left: rect.left, top: rect.top, width, height };
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
         canvas.width = width * dpr;
         canvas.height = height * dpr;

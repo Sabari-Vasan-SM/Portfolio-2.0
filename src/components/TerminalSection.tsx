@@ -138,7 +138,7 @@ const TerminalSection = () => {
   };
 
   return (
-    <section id="terminal" className="py-24 px-6" ref={ref}>
+    <section id="terminal" className="py-16 md:py-24 px-6" ref={ref}>
       <div className="max-w-3xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}}>
           <p
