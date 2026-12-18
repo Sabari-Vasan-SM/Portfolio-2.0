@@ -130,7 +130,7 @@ const AboutSection = () => {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.15, duration: 0.5 }}
               onClick={() => setActiveInterest(i)}
-              className={`snap-start shrink-0 w-[82%] sm:w-[68%] md:w-auto relative p-5 md:p-6 terminal-border cursor-pointer transition-all duration-300 ${activeInterest === i
+              className={`snap-start shrink-0 w-[82%] sm:w-[68%] md:w-auto relative p-5 md:p-6 terminal-border rounded-xl cursor-pointer transition-all duration-300 ${activeInterest === i
                 ? "bg-terminal-green/5 border-terminal-green/40"
                 : "bg-card hover:bg-secondary/50"
                 }`}
@@ -160,7 +160,7 @@ const AboutSection = () => {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={statsInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: 0.5 + i * 0.1 }}
-              className="p-5 terminal-border text-center bg-card"
+              className="p-5 terminal-border rounded-xl text-center bg-card"
             >
               <div className="text-3xl font-bold text-terminal-green text-glow mb-1">
                 <AnimatedCounter target={s.value} inView={statsInView} decimals={s.decimals} suffix={s.suffix} />

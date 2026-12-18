@@ -162,12 +162,12 @@ const SkillsSection = () => {
         </motion.div>
 
         {/* Tab slider */}
-        <div className="flex flex-wrap gap-1 mb-8 p-1 bg-secondary/30 rounded-sm terminal-border">
+        <div className="flex flex-wrap gap-1 mb-8 p-1.5 bg-secondary/30 rounded-xl terminal-border">
           {skillCategories.map((cat, i) => (
             <button
               key={i}
               onClick={() => setActiveTab(i)}
-              className={`px-3 py-1.5 text-xs tracking-wider transition-all cursor-pointer ${activeTab === i
+              className={`px-3 py-1.5 text-xs tracking-wider rounded-lg transition-all cursor-pointer ${activeTab === i
                 ? "bg-terminal-green/10 text-terminal-green terminal-border"
                 : "text-muted-foreground hover:text-foreground"
                 }`}
@@ -192,7 +192,7 @@ const SkillsSection = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: i * 0.05 }}
               whileHover={{ scale: 1.05, borderColor: "hsl(120 100% 50% / 0.5)" }}
-              className="terminal-border group flex min-h-[108px] flex-col items-center justify-center gap-3 bg-card p-4 text-center"
+              className="terminal-border rounded-xl group flex min-h-[108px] flex-col items-center justify-center gap-3 bg-card p-4 text-center"
             >
               <img
                 src={badge.src}
@@ -211,7 +211,7 @@ const SkillsSection = () => {
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 0.5 }}
-          className="mt-12 p-6 terminal-border bg-card"
+          className="mt-12 p-6 terminal-border rounded-xl bg-card"
         >
           <h3 className="text-sm font-semibold text-terminal-dim mb-4 tracking-widest uppercase">
             // Workspace Spec

@@ -253,8 +253,10 @@ export default function PixelCard({
       const rect = container.getBoundingClientRect();
       const width = Math.max(1, Math.round(rect.width));
       const height = Math.max(1, Math.round(rect.height));
-      const effectiveGap = width < 640 ? Math.max(s.gap, 8) : s.gap;
-      const ratio = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.5 : 2);
+      // Cap total pixel count (~4200 max) so large cards stay 60fps across all devices
+      const areaGap = Math.round(Math.sqrt((width * height) / 4200));
+      const effectiveGap = Math.max(s.gap, width < 640 ? 9 : areaGap);
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
       const key = [width, height, ratio, effectiveGap, s.pixelSize, s.colors.join(",")].join("|");
       if (key === state.key) return;
       state.key = key;
@@ -366,37 +368,49 @@ export default function PixelCard({
       }
 
       const spotRadius = Math.min(width, height) * 0.38 + 30;
+      const spotRadiusSq = spotRadius * spotRadius;
       const spotStrength = s.spotlight * state.spotPower;
       const pulses = state.pulses;
+      const hasPulses = pulses.length > 0;
       const twinkle = reduce ? 0 : smoothstep(0, 100, s.speed) > 0 ? 1 : 0;
       const frequency = (s.speed / 35) * 1.35;
+      const colorCount = s.colors.length;
 
-      for (let color = 0; color < s.colors.length; color++) {
-        ctx.fillStyle = s.colors[color];
-        for (let i = 0; i < state.count; i++) {
-          if (state.tint[i] !== color) continue;
-          const presence = state.presence[i];
-          if (presence <= 0.002) continue;
-          const x = state.x[i];
-          const y = state.y[i];
-          let size = state.size[i];
-          let alpha = 0.5 + presence * 0.38;
-          if (twinkle) {
-            const wave = Math.sin(state.phase[i] + state.time * frequency * state.rate[i]);
-            size *= 0.62 + 0.38 * wave;
-            alpha += 0.12 * wave + (state.jitter[i] > 0.92 ? 0.35 * Math.max(0, wave) : 0);
-          }
-          size *= easeOutBack(presence);
-          const flash = presence < 1 && state.active ? Math.sin(presence * Math.PI) : 0;
-          size *= 1 + flash * 0.9;
-          alpha += flash * 0.6;
-          if (spotStrength > 0.001) {
-            const near = smoothstep(spotRadius, 0, Math.hypot(x - state.spotX, y - state.spotY));
+      for (let i = 0; i < state.count; i++) {
+        const presence = state.presence[i];
+        if (presence <= 0.002) continue;
+
+        const x = state.x[i];
+        const y = state.y[i];
+        let size = state.size[i];
+        let alpha = 0.5 + presence * 0.38;
+
+        if (twinkle) {
+          const wave = Math.sin(state.phase[i] + state.time * frequency * state.rate[i]);
+          size *= 0.62 + 0.38 * wave;
+          alpha += 0.12 * wave + (state.jitter[i] > 0.92 ? 0.35 * Math.max(0, wave) : 0);
+        }
+
+        size *= easeOutBack(presence);
+        const flash = presence < 1 && state.active ? Math.sin(presence * Math.PI) : 0;
+        size *= 1 + flash * 0.9;
+        alpha += flash * 0.6;
+
+        if (spotStrength > 0.001) {
+          const dx = x - state.spotX;
+          const dy = y - state.spotY;
+          const dsq = dx * dx + dy * dy;
+          if (dsq < spotRadiusSq) {
+            const near = smoothstep(spotRadius, 0, Math.sqrt(dsq));
             size *= 1 + spotStrength * near * near * 2.4;
             alpha += spotStrength * near * 0.45;
           }
-          alpha = Math.min(1, alpha) * state.mask[i] * s.opacity;
-          if (alpha <= 0.004) continue;
+        }
+
+        alpha = Math.min(1, alpha) * state.mask[i] * s.opacity;
+        if (alpha <= 0.004) continue;
+
+        if (hasPulses) {
           for (let p = 0; p < pulses.length; p++) {
             const pulse = pulses[p];
             const band = (Math.hypot(x - pulse.x, y - pulse.y) - pulse.radius) / 26;
@@ -404,24 +418,26 @@ export default function PixelCard({
             size *= 1 + wave * 1.4;
             alpha = Math.min(1, alpha + wave * 0.5);
           }
-          if (size <= 0.05) continue;
-          ctx.globalAlpha = alpha;
-          if (s.shape === 1) {
-            ctx.beginPath();
-            ctx.arc(x, y, size * 0.5, 0, Math.PI * 2);
-            ctx.fill();
-          } else if (s.shape === 2) {
-            const half = size * 0.62;
-            ctx.beginPath();
-            ctx.moveTo(x, y - half);
-            ctx.lineTo(x + half, y);
-            ctx.lineTo(x, y + half);
-            ctx.lineTo(x - half, y);
-            ctx.closePath();
-            ctx.fill();
-          } else {
-            ctx.fillRect(x - size * 0.5, y - size * 0.5, size, size);
-          }
+        }
+
+        if (size <= 0.05) continue;
+        ctx.fillStyle = s.colors[state.tint[i] % colorCount];
+        ctx.globalAlpha = alpha;
+        if (s.shape === 1) {
+          ctx.beginPath();
+          ctx.arc(x, y, size * 0.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (s.shape === 2) {
+          const half = size * 0.62;
+          ctx.beginPath();
+          ctx.moveTo(x, y - half);
+          ctx.lineTo(x + half, y);
+          ctx.lineTo(x, y + half);
+          ctx.lineTo(x - half, y);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.fillRect(x - size * 0.5, y - size * 0.5, size, size);
         }
       }
       ctx.globalAlpha = 1;

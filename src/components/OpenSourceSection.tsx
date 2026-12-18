@@ -204,7 +204,7 @@ const OpenSourceSection = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="terminal-border bg-card p-6 hover:border-terminal-green/40 transition-colors"
+          className="terminal-border rounded-xl bg-card p-6 hover:border-terminal-green/40 transition-colors"
         >
           <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
             <div>
@@ -237,7 +237,7 @@ const OpenSourceSection = () => {
               {activeItem.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="text-[10px] px-2 py-0.5 terminal-border bg-secondary/40 text-terminal-cyan tracking-wider"
+                  className="text-[10px] px-2 py-0.5 terminal-border rounded-md bg-secondary/40 text-terminal-cyan tracking-wider"
                 >
                   {tech}
                 </span>
@@ -268,7 +268,7 @@ const OpenSourceSection = () => {
                           href={pr.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] terminal-border bg-terminal-green/5 text-terminal-green hover:bg-terminal-green/15 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] terminal-border rounded-md bg-terminal-green/5 text-terminal-green hover:bg-terminal-green/15 transition-colors cursor-pointer"
                         >
                           {pr.label}
                           <ExternalLink size={9} />

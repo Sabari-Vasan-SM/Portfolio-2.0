@@ -66,7 +66,7 @@ const ExperienceSection = () => {
               <div className={`absolute left-[11px] top-1 w-[10px] h-[10px] rounded-full ${i === 0 ? "bg-terminal-green animate-pulse-glow" : "bg-muted-foreground/40"
                 }`} />
 
-              <div className="terminal-border p-5 bg-card hover:bg-secondary/30 transition-colors">
+              <div className="terminal-border rounded-xl p-5 bg-card hover:bg-secondary/30 transition-colors">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <span className={`text-[10px] px-2 py-0.5 tracking-widest uppercase ${exp.type === "Full Time" ? "bg-terminal-green/10 text-terminal-green" : "bg-secondary text-muted-foreground"
                     }`}>

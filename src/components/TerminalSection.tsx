@@ -164,7 +164,7 @@ const TerminalSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.2 }}
-          className="terminal-border bg-card overflow-hidden"
+          className="terminal-border rounded-xl bg-card overflow-hidden"
         >
           {/* Title bar */}
           <div className="flex items-center gap-2 px-4 py-2.5 border-b border-border bg-secondary/30">

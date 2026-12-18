@@ -119,7 +119,7 @@ const HeroSection = () => {
               <motion.button
                 onClick={() => window.open(resumeFile, "_blank", "noopener,noreferrer")}
                 data-cursor-label="VIEW RESUME"
-                className="group relative px-8 py-3 terminal-border text-terminal-green text-sm tracking-widest uppercase overflow-hidden cursor-pointer"
+                className="group relative px-8 py-3 terminal-border rounded-lg text-terminal-green text-sm tracking-widest uppercase overflow-hidden cursor-pointer"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -135,7 +135,7 @@ const HeroSection = () => {
               <motion.button
                 onClick={() => setShowLanyardPopup(true)}
                 data-cursor-label="VIEW ID CARD"
-                className="group relative px-8 py-3 terminal-border text-muted-foreground text-sm tracking-widest uppercase overflow-hidden cursor-pointer"
+                className="group relative px-8 py-3 terminal-border rounded-lg text-muted-foreground text-sm tracking-widest uppercase overflow-hidden cursor-pointer"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
