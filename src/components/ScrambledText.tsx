@@ -58,7 +58,11 @@ const ScrambledText: React.FC<ScrambledTextProps> = ({
         measureChars();
         window.addEventListener("resize", measureChars, { passive: true });
 
+        let lastRun = 0;
         const handleMove = (e: PointerEvent) => {
+            const now = performance.now();
+            if (now - lastRun < 32) return;
+            lastRun = now;
             const px = e.clientX;
             const py = e.clientY;
             for (let i = 0; i < charCenters.length; i++) {

@@ -1,7 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useMemo, useRef, useState } from "react";
 import { ExternalLink, GitPullRequest } from "lucide-react";
-import ScrollFloat from "@/components/ScrollFloat";
+import BlurText from "@/components/BlurText";
 import AccordionGallery, { type AccordionGalleryItem } from "@/components/AccordionGallery";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -153,17 +153,18 @@ const OpenSourceSection = () => {
           >
             <span className="text-terminal-green">~/</span>open-source
           </p>
-          <ScrollFloat
-            containerClassName="text-3xl md:text-4xl font-bold mb-3 text-foreground cursor-target"
-            data-cursor-label="OPEN SOURCE CONTRIBUTIONS"
-            animationDuration={1}
-            ease="back.inOut(2)"
-            scrollStart="center bottom+=50%"
-            scrollEnd="bottom bottom-=40%"
-            stagger={0.03}
-          >
-            Open Source Contributions
-          </ScrollFloat>
+          <BlurText
+            text="Open Source Contributions"
+            as="h2"
+            effect="blur"
+            animateBy="words"
+            direction="top"
+            delay={120}
+            stepDuration={0.35}
+            blur={10}
+            distance={40}
+            className="text-3xl md:text-4xl font-bold mb-3 text-foreground"
+          />
           <p className="text-muted-foreground text-sm max-w-2xl mb-10 leading-relaxed">
             Hover or click a repository panel below to inspect merged pull requests, performance optimizations, and cross-platform stability fixes.
           </p>

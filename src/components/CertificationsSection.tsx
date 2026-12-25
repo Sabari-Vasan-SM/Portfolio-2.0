@@ -1,6 +1,6 @@
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useMemo, useRef, useState, useEffect } from "react";
-import ScrollFloat from "@/components/ScrollFloat";
+import BlurText from "@/components/BlurText";
 import ScrollStack, { ScrollStackItem } from "@/components/ScrollStack";
 import { X } from "lucide-react";
 import CarouselTravelCards from "@/components/CarouselTravelCards";
@@ -183,17 +183,18 @@ const CertificationsSection = () => {
           >
             <span className="text-terminal-green">~/</span>credentials
           </p>
-          <ScrollFloat
-            containerClassName="text-3xl md:text-4xl font-bold mb-10 text-foreground cursor-target"
-            data-cursor-label="CERTIFICATIONS"
-            animationDuration={1}
-            ease="back.inOut(2)"
-            scrollStart="center bottom+=50%"
-            scrollEnd="bottom bottom-=40%"
-            stagger={0.03}
-          >
-            Certifications
-          </ScrollFloat>
+          <BlurText
+            text="Certifications"
+            as="h2"
+            effect="blur"
+            animateBy="words"
+            direction="top"
+            delay={120}
+            stepDuration={0.35}
+            blur={10}
+            distance={40}
+            className="text-3xl md:text-4xl font-bold mb-10 text-foreground"
+          />
         </motion.div>
 
         <motion.div
@@ -210,16 +211,18 @@ const CertificationsSection = () => {
           <p className="text-terminal-dim text-xs tracking-widest mb-2">
             <span className="text-terminal-green">~/</span>achievements
           </p>
-          <ScrollFloat
-            containerClassName="text-3xl md:text-4xl font-bold mb-10 text-foreground"
-            animationDuration={1}
-            ease="back.inOut(2)"
-            scrollStart="center bottom+=50%"
-            scrollEnd="bottom bottom-=40%"
-            stagger={0.03}
-          >
-            Recognition
-          </ScrollFloat>
+          <BlurText
+            text="Recognition"
+            as="h2"
+            effect="blur"
+            animateBy="words"
+            direction="top"
+            delay={120}
+            stepDuration={0.35}
+            blur={10}
+            distance={40}
+            className="text-3xl md:text-4xl font-bold mb-10 text-foreground"
+          />
         </motion.div>
 
         <motion.div

@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
-import ScrollFloat from "@/components/ScrollFloat";
+import BlurText from "@/components/BlurText";
 
 type Line = { type: "input" | "output" | "error"; text: string };
 
@@ -147,17 +147,18 @@ const TerminalSection = () => {
           >
             <span className="text-terminal-green">~/</span>terminal
           </p>
-          <ScrollFloat
-            containerClassName="text-3xl md:text-4xl font-bold mb-6 text-foreground cursor-target"
-            data-cursor-label="INTERACTIVE TERMINAL"
-            animationDuration={1}
-            ease="back.inOut(2)"
-            scrollStart="center bottom+=50%"
-            scrollEnd="bottom bottom-=40%"
-            stagger={0.03}
-          >
-            Interactive Terminal
-          </ScrollFloat>
+          <BlurText
+            text="Interactive Terminal"
+            as="h2"
+            effect="blur"
+            animateBy="words"
+            direction="top"
+            delay={120}
+            stepDuration={0.35}
+            blur={10}
+            distance={40}
+            className="text-3xl md:text-4xl font-bold mb-6 text-foreground"
+          />
         </motion.div>
 
         <motion.div

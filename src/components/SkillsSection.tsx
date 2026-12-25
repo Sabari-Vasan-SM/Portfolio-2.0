@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import ScrollFloat from "@/components/ScrollFloat";
+import BlurText from "@/components/BlurText";
 import { AnimatedCarousel } from "@/components/AnimatedCarousel";
 
 type SkillBadge = {
@@ -135,17 +135,18 @@ const SkillsSection = () => {
           >
             <span className="text-terminal-green">~/</span>skills
           </p>
-          <ScrollFloat
-            containerClassName="text-3xl md:text-4xl font-bold mb-10 text-foreground cursor-target"
-            data-cursor-label="TECHNICAL EXPERTISE"
-            animationDuration={1}
-            ease="back.inOut(2)"
-            scrollStart="center bottom+=50%"
-            scrollEnd="bottom bottom-=40%"
-            stagger={0.03}
-          >
-            Technical Expertise
-          </ScrollFloat>
+          <BlurText
+            text="Technical Expertise"
+            as="h2"
+            effect="blur"
+            animateBy="words"
+            direction="top"
+            delay={120}
+            stepDuration={0.35}
+            blur={10}
+            distance={40}
+            className="text-3xl md:text-4xl font-bold mb-10 text-foreground"
+          />
 
           <AnimatedCarousel
             title="Core Technologies"

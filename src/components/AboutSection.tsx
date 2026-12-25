@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import ScrollFloat from "@/components/ScrollFloat";
+import BlurText from "@/components/BlurText";
 
 const interests = [
   {
@@ -97,17 +97,18 @@ const AboutSection = () => {
           >
             <span className="text-terminal-green">~/</span>about
           </p>
-          <ScrollFloat
-            containerClassName="text-3xl md:text-4xl font-bold mb-2 text-foreground cursor-target"
-            data-cursor-label="CAREER OBJECTIVE"
-            animationDuration={1}
-            ease="back.inOut(2)"
-            scrollStart="center bottom+=50%"
-            scrollEnd="bottom bottom-=40%"
-            stagger={0.03}
-          >
-            Career Objective
-          </ScrollFloat>
+          <BlurText
+            text="Career Objective"
+            as="h2"
+            effect="blur"
+            animateBy="words"
+            direction="top"
+            delay={120}
+            stepDuration={0.35}
+            blur={10}
+            distance={40}
+            className="text-3xl md:text-4xl font-bold mb-4 text-foreground"
+          />
           <div className="text-muted-foreground text-sm max-w-3xl mb-12 leading-relaxed space-y-4">
             <p>
               I'm a Full Stack & AI Engineer operating with a Forward Deployed Engineer (FDE) mindset—building, integrating, and shipping production-ready AI and SaaS systems end-to-end, from responsive interfaces to resilient backend architectures.

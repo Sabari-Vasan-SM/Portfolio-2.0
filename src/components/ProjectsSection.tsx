@@ -2,8 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useMemo, useRef, useState, useEffect } from "react";
 import Folder from "@/components/Folder";
 import ProjectPreviewModal, { ProjectData } from "@/components/ProjectPreviewModal";
-import ScrollFloat from "@/components/ScrollFloat";
-import { Layers, ExternalLink } from "lucide-react";
+import BlurText from "@/components/BlurText";
 
 const projects: ProjectData[] = [
   {
@@ -327,17 +326,18 @@ const ProjectsSection = () => {
           >
             <span className="text-terminal-green">~/</span>projects
           </p>
-          <ScrollFloat
-            containerClassName="text-3xl md:text-5xl font-bold mb-3 text-foreground tracking-tight cursor-target"
-            data-cursor-label="FEATURED PROJECTS"
-            animationDuration={1}
-            ease="back.inOut(2)"
-            scrollStart="center bottom+=50%"
-            scrollEnd="bottom bottom-=40%"
-            stagger={0.03}
-          >
-            Featured Projects
-          </ScrollFloat>
+          <BlurText
+            text="My Works"
+            as="h2"
+            effect="blur"
+            animateBy="words"
+            direction="top"
+            delay={120}
+            stepDuration={0.35}
+            blur={10}
+            distance={40}
+            className="text-3xl md:text-5xl font-bold mb-3 text-foreground tracking-tight justify-center sm:justify-start"
+          />
           <p className="text-muted-foreground text-sm max-w-2xl leading-relaxed">
             Interactive 3D project folder —{" "}
             <span className="text-terminal-green font-medium">click the folder</span> to spread papers,{" "}
@@ -383,58 +383,6 @@ const ProjectsSection = () => {
           <div className="absolute bottom-4 flex items-center gap-2 text-xs font-mono text-muted-foreground/75 px-4 py-1.5 rounded-full bg-background/60 border border-border/30 backdrop-blur-md">
             <span className="w-1.5 h-1.5 rounded-full bg-terminal-green animate-ping" />
             <span>Click folder to open • Click any paper to view full card • Drag papers onto desk</span>
-          </div>
-        </motion.div>
-
-        {/* Quick Access Project Grid for All 11 Projects */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.3 }}
-          className="mt-12 space-y-4"
-        >
-          <div className="flex items-center justify-between">
-            <h3
-              className="text-sm font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-2 cursor-target"
-              data-cursor-label="PROJECT DIRECTORY"
-            >
-              <Layers size={15} className="text-terminal-green" />
-              Quick Project Directory ({projects.length} Total)
-            </h3>
-            <span className="text-xs text-muted-foreground/60 font-mono">
-              Click any project to inspect
-            </span>
-          </div>
-
-          <div className="grid grid-rows-2 grid-flow-col auto-cols-[80%] gap-2.5 overflow-x-auto snap-x snap-mandatory pb-2 sm:grid-rows-none sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-2 lg:grid-cols-3 sm:gap-3 sm:overflow-visible sm:pb-0">
-            {projects.map((proj, idx) => (
-              <button
-                key={idx}
-                onClick={() => setSelectedProject(proj)}
-                className="snap-start group p-3 sm:p-3.5 rounded-xl border border-border/40 bg-muted/20 hover:bg-muted/50 hover:border-terminal-green/40 text-left transition-all duration-200 flex items-center gap-3.5"
-              >
-                <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 border border-border/40 bg-muted/40 relative">
-                  <img
-                    src={proj.image}
-                    alt={proj.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h4 className="text-sm font-semibold text-foreground truncate group-hover:text-terminal-green transition-colors">
-                    {proj.title}
-                  </h4>
-                  <p className="text-xs text-muted-foreground truncate">
-                    {proj.technologies.slice(0, 3).join(" • ")}
-                  </p>
-                </div>
-                <ExternalLink
-                  size={14}
-                  className="text-muted-foreground/40 group-hover:text-terminal-green group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0"
-                />
-              </button>
-            ))}
           </div>
         </motion.div>
       </div>

@@ -808,7 +808,7 @@ const Lanyard: React.FC<LanyardProps> = ({
     canvas.setAttribute('aria-hidden', 'true');
     container.appendChild(canvas);
 
-    const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
     const scene = new THREE.Scene();
     const environment = buildEnvironment(renderer);
     scene.environment = environment.texture;
@@ -1164,7 +1164,12 @@ const Lanyard: React.FC<LanyardProps> = ({
     const tick = (now: number) => {
       raf = 0;
       if (!alive) return;
-      const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
+      const elapsed = now - last;
+      if (elapsed < 15 && !sim.grab) {
+        if (visible) raf = requestAnimationFrame(tick);
+        return;
+      }
+      const dt = Math.min(1 / 30, Math.max(1 / 240, elapsed / 1000));
       last = now;
       time += dt;
       const current = physics();

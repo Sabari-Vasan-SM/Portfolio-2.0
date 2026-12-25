@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import ScrollFloat from "@/components/ScrollFloat";
+import BlurText from "@/components/BlurText";
 
 const experiences = [
   {
@@ -37,17 +37,18 @@ const ExperienceSection = () => {
           >
             <span className="text-terminal-green">~/</span>experience
           </p>
-          <ScrollFloat
-            containerClassName="text-3xl md:text-4xl font-bold mb-10 text-foreground cursor-target"
-            data-cursor-label="PROFESSIONAL JOURNEY"
-            animationDuration={1}
-            ease="back.inOut(2)"
-            scrollStart="center bottom+=50%"
-            scrollEnd="bottom bottom-=40%"
-            stagger={0.03}
-          >
-            Professional Journey
-          </ScrollFloat>
+          <BlurText
+            text="Professional Journey"
+            as="h2"
+            effect="blur"
+            animateBy="words"
+            direction="top"
+            delay={120}
+            stepDuration={0.35}
+            blur={10}
+            distance={40}
+            className="text-3xl md:text-4xl font-bold mb-10 text-foreground"
+          />
         </motion.div>
 
         <div className="relative mb-20">
@@ -89,16 +90,18 @@ const ExperienceSection = () => {
           <p className="text-terminal-dim text-xs tracking-widest mb-2">
             <span className="text-terminal-green">~/</span>education
           </p>
-          <ScrollFloat
-            containerClassName="text-3xl md:text-4xl font-bold mb-10 text-foreground"
-            animationDuration={1}
-            ease="back.inOut(2)"
-            scrollStart="center bottom+=50%"
-            scrollEnd="bottom bottom-=40%"
-            stagger={0.03}
-          >
-            Education
-          </ScrollFloat>
+          <BlurText
+            text="Education"
+            as="h2"
+            effect="blur"
+            animateBy="words"
+            direction="top"
+            delay={120}
+            stepDuration={0.35}
+            blur={10}
+            distance={40}
+            className="text-3xl md:text-4xl font-bold mb-10 text-foreground"
+          />
         </motion.div>
 
         <div className="relative mx-auto max-w-5xl">

@@ -16,13 +16,18 @@ const BURST_RAYS = [
   { angle: 160, distance: 15 },
 ];
 
+const INTERACTIVE_SELECTOR =
+  'a, button, [role="button"], input, textarea, select, label, [tabindex]:not([tabindex="-1"])';
+
 const ClickCursor = () => {
   const [enabled, setEnabled] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const [pressed, setPressed] = useState(false);
-  const [interactive, setInteractive] = useState(false);
   const [bursts, setBursts] = useState<ClickBurst[]>([]);
   const cursorRef = useRef<HTMLDivElement>(null);
+  const arrowRef = useRef<HTMLDivElement>(null);
+  const visibleRef = useRef(false);
+  const pressedRef = useRef(false);
+  const interactiveRef = useRef(false);
+  const lastTargetRef = useRef<EventTarget | null>(null);
   const burstIdRef = useRef(0);
 
   useEffect(() => {
@@ -46,39 +51,58 @@ const ClickCursor = () => {
     `;
     document.head.appendChild(styleEl);
 
-    const isInteractiveTarget = (target: EventTarget | null) => {
-      if (!(target instanceof Element)) return false;
-      return Boolean(
-        target.closest(
-          'a, button, [role="button"], input, textarea, select, label, [tabindex]:not([tabindex="-1"])',
-        ),
-      );
+    const syncArrowScale = () => {
+      if (!arrowRef.current) return;
+      const scale = pressedRef.current ? 0.86 : interactiveRef.current ? 1.12 : 1;
+      arrowRef.current.style.transform = `translate3d(-3px, -3px, 0) scale(${scale})`;
+    };
+
+    const setCursorVisible = (next: boolean) => {
+      if (visibleRef.current === next) return;
+      visibleRef.current = next;
+      if (cursorRef.current) {
+        cursorRef.current.style.opacity = next ? "1" : "0";
+      }
     };
 
     const handleMove = (e: MouseEvent) => {
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
       }
-      setVisible(true);
-      setInteractive(isInteractiveTarget(e.target));
+      setCursorVisible(true);
+
+      if (e.target !== lastTargetRef.current) {
+        lastTargetRef.current = e.target;
+        const nextInteractive =
+          e.target instanceof Element ? Boolean(e.target.closest(INTERACTIVE_SELECTOR)) : false;
+        if (nextInteractive !== interactiveRef.current) {
+          interactiveRef.current = nextInteractive;
+          syncArrowScale();
+        }
+      }
     };
 
     const handleDown = (e: MouseEvent) => {
-      setPressed(true);
+      pressedRef.current = true;
+      syncArrowScale();
       const id = ++burstIdRef.current;
-      setBursts((prev) => [...prev.slice(-6), { id, x: e.clientX, y: e.clientY }]);
+      setBursts((prev) => [...prev.slice(-5), { id, x: e.clientX, y: e.clientY }]);
       window.setTimeout(() => {
         setBursts((prev) => prev.filter((b) => b.id !== id));
-      }, 450);
+      }, 420);
     };
 
-    const handleUp = () => setPressed(false);
-    const handleLeave = () => setVisible(false);
-    const handleEnter = () => setVisible(true);
+    const handleUp = () => {
+      pressedRef.current = false;
+      syncArrowScale();
+    };
+
+    const handleLeave = () => setCursorVisible(false);
+    const handleEnter = () => setCursorVisible(true);
 
     window.addEventListener("mousemove", handleMove, { passive: true });
-    window.addEventListener("mousedown", handleDown);
-    window.addEventListener("mouseup", handleUp);
+    window.addEventListener("mousedown", handleDown, { passive: true });
+    window.addEventListener("mouseup", handleUp, { passive: true });
     document.addEventListener("mouseleave", handleLeave);
     document.addEventListener("mouseenter", handleEnter);
 
@@ -145,22 +169,25 @@ const ClickCursor = () => {
         ))}
       </AnimatePresence>
 
-      {/* Main pointer arrow cursor */}
+      {/* Main pointer arrow cursor (zero-React-rerender transform updates) */}
       <div
         ref={cursorRef}
         className="pointer-events-none fixed left-0 top-0 z-[9999]"
         style={{
-          opacity: visible ? 1 : 0,
+          opacity: 0,
           transition: "opacity 120ms ease",
           willChange: "transform",
+          contain: "layout style",
         }}
       >
         <div
+          ref={arrowRef}
           style={{
-            transform: `translate(-3px, -3px) scale(${pressed ? 0.86 : interactive ? 1.12 : 1})`,
+            transform: "translate3d(-3px, -3px, 0) scale(1)",
             transformOrigin: "3px 3px",
             transition: "transform 110ms cubic-bezier(0.22, 1, 0.36, 1)",
-            filter: "drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65))",
+            filter: "drop-shadow(0 2px 5px rgba(0, 0, 0, 0.6))",
+            willChange: "transform",
           }}
         >
           <svg

@@ -1,7 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { ExternalLink, Github, Linkedin, Mail, MapPin, MessageCircle } from "lucide-react";
-import ScrollFloat from "@/components/ScrollFloat";
+import BlurText from "@/components/BlurText";
 import { toast } from "@/components/ui/sonner";
 
 const ContactSection = () => {
@@ -62,17 +62,18 @@ const ContactSection = () => {
           >
             <span className="text-terminal-green">~/</span>contact
           </p>
-          <ScrollFloat
-            containerClassName="text-3xl md:text-4xl font-bold mb-10 text-foreground cursor-target"
-            data-cursor-label="GET IN TOUCH"
-            animationDuration={1}
-            ease="back.inOut(2)"
-            scrollStart="center bottom+=50%"
-            scrollEnd="bottom bottom-=40%"
-            stagger={0.03}
-          >
-            Get In Touch
-          </ScrollFloat>
+          <BlurText
+            text="Get In Touch"
+            as="h2"
+            effect="blur"
+            animateBy="words"
+            direction="top"
+            delay={120}
+            stepDuration={0.35}
+            blur={10}
+            distance={40}
+            className="text-3xl md:text-4xl font-bold mb-10 text-foreground"
+          />
         </motion.div>
 
         <motion.div
