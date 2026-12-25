@@ -7,7 +7,6 @@ import ProjectsSection from "@/components/ProjectsSection";
 import OpenSourceSection from "@/components/OpenSourceSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import CertificationsSection from "@/components/CertificationsSection";
-import TerminalSection from "@/components/TerminalSection";
 import ContactSection from "@/components/ContactSection";
 import FooterSection from "@/components/FooterSection";
 import ChatBot from "@/components/ChatBot";
@@ -118,7 +117,6 @@ const Index = () => {
           <OpenSourceSection />
           <ExperienceSection />
           <CertificationsSection />
-          <TerminalSection />
           <ContactSection />
         </main>
         <FooterSection />

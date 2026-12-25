@@ -11,7 +11,7 @@ import SplitText from "@/components/SplitText";
 
 const roles = [
   "Forward Deployed Engineer (FDE)",
-  "Full Stack & AI Engineer",
+  "Full Stack Developer",
   "AI Orchestration & Agents",
   "RAG & AI Integration",
   "AI Automation Architect",
@@ -142,7 +142,7 @@ const HeroSection = () => {
                 <span className="absolute inset-0 bg-terminal-green/0 group-hover:bg-terminal-green/5 transition-colors duration-300" />
                 <span className="relative flex items-center gap-2">
                   <span className="text-terminal-dim">[</span>
-                  FDE & AI Engineer
+                  Full Stack Dev (FDE)
                   <span className="text-terminal-dim">]</span>
                 </span>
               </motion.button>

@@ -111,7 +111,7 @@ const AboutSection = () => {
           />
           <div className="text-muted-foreground text-sm max-w-3xl mb-12 leading-relaxed space-y-4">
             <p>
-              I'm a Full Stack & AI Engineer operating with a Forward Deployed Engineer (FDE) mindset—building, integrating, and shipping production-ready AI and SaaS systems end-to-end, from responsive interfaces to resilient backend architectures.
+              I'm a Full Stack Developer operating with a Forward Deployed Engineer (FDE) mindset—building, integrating, and shipping production-ready AI and SaaS systems end-to-end, from responsive interfaces to resilient backend architectures.
             </p>
             <p>
               My core focus spans AI integration, Retrieval-Augmented Generation (RAG), multi-agent orchestration, and AI workflow automation—turning complex domain data and business processes into reliable, observable, and scalable products.

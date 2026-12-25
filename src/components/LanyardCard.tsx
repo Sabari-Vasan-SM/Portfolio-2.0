@@ -25,7 +25,7 @@ const LanyardCard = () => {
 
                 <div className="lanyard-card-body">
                     <img src={companyLogoUrl} alt="Harvee Designs logo" className="lanyard-company-logo" loading="lazy" />
-                    <h3>Full Stack & AI Engineer (FDE)</h3>
+                    <h3>Full Stack Developer</h3>
                     <p className="lanyard-team">AI & SaaS Product Team</p>
                     <p className="lanyard-description">
                         Building and deploying production AI-integrated SaaS applications—architecting RAG pipelines,

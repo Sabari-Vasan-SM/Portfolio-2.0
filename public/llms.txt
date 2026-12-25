@@ -1,6 +1,6 @@
-# Sabarivasan SM — Full Stack & AI Engineer (Forward Deployed Engineer)
+# Sabarivasan SM — Full Stack Developer (Forward Deployed Engineer)
 
-> Portfolio of Sabarivasan SM (`https://sabari.me/`), a Full Stack & AI Engineer operating with a Forward Deployed Engineer (FDE) mindset in India. Specializes in AI integration, Retrieval-Augmented Generation (RAG), multi-agent AI orchestration, AI workflow automation, Model Context Protocol (MCP) tooling, and end-to-end SaaS & cross-platform engineering.
+> Portfolio of Sabarivasan SM (`https://sabari.me/`), a Full Stack Developer operating with a Forward Deployed Engineer (FDE) mindset in India. Specializes in AI integration, Retrieval-Augmented Generation (RAG), multi-agent AI orchestration, AI workflow automation, Model Context Protocol (MCP) tooling, and end-to-end SaaS & cross-platform engineering.
 
 ## Core Expertise
 - **AI & Orchestration**: AI Integration, RAG Pipelines, Vector Search (`pgvector`), Multi-Agent AI Orchestration, AI Workflow Automation, Model Context Protocol (MCP), LangChain, LangGraph, Agentic Coding Workflows.
@@ -23,7 +23,7 @@
 - **SpartanPort (`C++ / Vulkan` — 9 Merged PRs)**: HDD shader cache sequential prefetching (`#1434`), 75–80% CPU spike & startup freeze fixes (`#1418`, `#1420`, `#1417`), 2 GB VRAM / APU stability (`#1419`, `#1324`, `#1323`, `#1325`), and MP3 audio decoding fix (`#1101`).
 
 ## Experience & Education
-- **Full Stack & AI Engineer (FDE)** at Harvee Designs, Coimbatore (Current, Full Time)
+- **Full Stack Developer (FDE)** at Harvee Designs, Coimbatore (Current, Full Time)
 - **B.Tech in Information Technology**, Kongu Engineering College (2025)
 
 ## Contact & Links

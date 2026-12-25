@@ -2,8 +2,8 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useMemo, useRef, useState, useEffect } from "react";
 import BlurText from "@/components/BlurText";
 import ScrollStack, { ScrollStackItem } from "@/components/ScrollStack";
-import { X } from "lucide-react";
-import CarouselTravelCards from "@/components/CarouselTravelCards";
+import { Expand, X } from "lucide-react";
+import DepthCarousel from "@/components/DepthCarousel";
 
 const certificationsData = [
   {
@@ -147,6 +147,7 @@ const CertificationsSection = () => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [activeCertIdx, setActiveCertIdx] = useState(0);
 
   useEffect(() => {
     if (selectedImage) {
@@ -160,18 +161,16 @@ const CertificationsSection = () => {
     };
   }, [selectedImage]);
 
-  const certificationCards = useMemo(
+  const certificationSlides = useMemo(
     () =>
       certificationsData.map((cert) => ({
-        id: cert.id,
-        title: cert.title,
-        issuer: cert.issuer,
-        year: cert.year,
         image: cert.image,
-        description: cert.description,
+        alt: `${cert.title} — ${cert.issuer} (${cert.year})`,
       })),
     [],
   );
+
+  const activeCert = certificationsData[activeCertIdx] ?? certificationsData[0];
 
   return (
     <section id="certifications" className="py-16 md:py-24 px-6" ref={ref}>
@@ -201,9 +200,50 @@ const CertificationsSection = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.08 }}
-          className="mb-20 w-full"
+          className="mb-20 w-full space-y-5"
         >
-          <CarouselTravelCards items={certificationCards} accentColor="#6b7280" />
+          <div className="h-[360px] sm:h-[440px] md:h-[500px] relative w-full overflow-hidden">
+            <DepthCarousel
+              items={certificationSlides}
+              cardWidth={560}
+              cardHeight={400}
+              radius={18}
+              depth={220}
+              spread={95}
+              tilt={22}
+              tiltDirection="right"
+              perspective={1400}
+              visibleCards={4}
+              falloff={0.2}
+              blur={6}
+              duration={500}
+              autoplay
+              autoplayDelay={1000}
+              loop
+              onChange={(idx) => setActiveCertIdx(idx)}
+              onActiveCardClick={(_, item) => setSelectedImage(item.image)}
+            />
+          </div>
+
+          <div className="mx-auto max-w-2xl terminal-border rounded-xl bg-card/80 px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 text-[11px] text-terminal-dim mb-1">
+                <span className="text-terminal-green font-semibold">{activeCert.year}</span>
+                <span>·</span>
+                <span className="truncate">{activeCert.issuer}</span>
+              </div>
+              <h3 className="text-sm sm:text-base font-semibold text-foreground truncate">{activeCert.title}</h3>
+              <p className="text-xs text-muted-foreground line-clamp-2 mt-1">{activeCert.description}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSelectedImage(activeCert.image)}
+              className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-secondary/70 px-3 py-2 text-xs font-medium text-foreground hover:border-terminal-green/50 hover:text-terminal-green transition-colors cursor-pointer"
+            >
+              <Expand size={13} />
+              Preview
+            </button>
+          </div>
         </motion.div>
 
         {/* Achievements */}
