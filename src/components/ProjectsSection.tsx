@@ -46,6 +46,82 @@ const projects: ProjectData[] = [
     category: "AI Coding / Developer Tools",
   },
   {
+    title: "DuoKit — Fold-Ready iPhone Duo AI Skills",
+    description:
+      "AI agent skills & code samples for building and retrofitting Swift, Flutter, and React Native apps for iPhone Duo (iOS 27.1 SDK) with zero hallucinated APIs.",
+    fullDescription:
+      "DuoKit provides fold-ready iPhone Duo skill guides for AI coding agents (Claude Code, Cursor, Codex, Antigravity) — zero guesswork and zero hallucinated APIs. It ships two standalone playbooks: build-app-for-iphone-duo for greenfield apps (size classes, vertical bars, reserved regions, arrangement views, Liquid Glass, hinge, camera, media) and adopt-to-iphone-duo for surgical, 6-phase retrofits of existing Swift, Flutter, and React Native apps.",
+    image: "/duokit_banner.jpg",
+    link: "https://github.com/Sabari-Vasan-SM/DuoKit",
+    github: "https://github.com/Sabari-Vasan-SM/DuoKit",
+    technologies: ["iOS 27.1 SDK", "Swift", "Flutter", "React Native", "Claude Code Skills", "Liquid Glass"],
+    features: [
+      "Two standalone AI skill playbooks: build-app-for-iphone-duo & adopt-to-iphone-duo",
+      "Zero invented APIs — grounded in iOS 27.1 & Xcode 27.1 foldable SDKs",
+      "Covers size classes, vertical bars, reserved regions, arrangement views & hinge APIs",
+      "6-phase read-only investigation & minimal-diff adaptation workflow for live apps",
+      "Installable directly as Claude Code plugin marketplace skills",
+    ],
+    category: "AI Coding / Mobile SDK Tooling",
+  },
+  {
+    title: "Aither Share — Serverless WebRTC P2P Transfer",
+    description:
+      "LocalSend-inspired serverless web app for fast, private P2P file transfers over local Wi-Fi using WebRTC DataChannels and off-main-thread OPFS disk streaming.",
+    fullDescription:
+      "Aither Share is a serverless, LocalSend-inspired web application for private peer-to-peer file transfers across Windows, macOS, Linux, Android, and iOS on the same Wi-Fi network. Built with a Monochrome Stitch UI, WebRTC RTCDataChannel (DTLS/SCTP encrypted with TURN completely disabled), and off-main-thread disk streaming via File System Access API and OPFS Web Workers.",
+    image: "/aither_banner.png",
+    link: "https://aither.sabari.me/",
+    github: "https://github.com/Sabari-Vasan-SM/aither",
+    technologies: ["TypeScript", "React", "Vite", "WebRTC", "OPFS", "Vercel Serverless"],
+    features: [
+      "Direct LAN P2P transfers over WebRTC DataChannels with TURN relays disabled",
+      "Same-Wi-Fi discovery via hashed IPv4/IPv6 /64 prefix or custom Room Codes",
+      "Large file streaming without full-RAM buffering using File System Access API & OPFS Workers",
+      "Zero-server fallback with Direct QR / Invite Code compressed SDP pairing",
+      "Monochrome Stitch UI with light & dark themes",
+    ],
+    category: "WebRTC / P2P Networking",
+  },
+  {
+    title: "KuralBot — Thirukkural Companion App",
+    description:
+      "Offline-first Flutter & Riverpod Thirukkural app featuring daily Kural reminders, full-text search, bookmarks, curated exploration, and reading streak tracking.",
+    fullDescription:
+      "KuralBot is an offline-first Flutter application built with Riverpod, SQLite (sqflite), Hive, and GoRouter for exploring and studying Thirukkural. It provides onboarding, curated discovery, detailed Kural breakdowns, fast local search, bookmarking, reading progress & daily visit streak tracking, and scheduled daily Kural local notifications.",
+    image: "/kuralbot_banner.jpg",
+    link: "https://github.com/Sabari-Vasan-SM/kuralbot",
+    github: "https://github.com/Sabari-Vasan-SM/kuralbot",
+    technologies: ["Flutter", "Dart", "Riverpod", "SQLite", "Hive", "GoRouter"],
+    features: [
+      "Offline-first local SQLite & Hive storage for instant Kural lookup",
+      "Explore, Search, Bookmarks, and detailed Kural reading views",
+      "Daily Kural scheduled local notifications with custom reminder times",
+      "User profile with read-Kural counters and daily visit streak tracking",
+      "Clean declarative navigation powered by GoRouter & Riverpod",
+    ],
+    category: "Mobile App (Flutter)",
+  },
+  {
+    title: "Project ECLIPSE — Wireless Android Desktop",
+    description:
+      "Serverless, wireless Android desktop experience for macOS & Windows — low-latency P2P screen mirroring & remote control over Wi-Fi using Rust (QUIC/TLS 1.3), Kotlin & Flutter.",
+    fullDescription:
+      "Project ECLIPSE lets you mirror and control your Android smartphone from macOS or Windows over local Wi-Fi or hotspot with no cloud backend, no accounts, and no root access. Powered by a Rust core (Tokio, Quinn QUIC, Rustls TLS 1.3, mDNS/DNS-SD, Ed25519 SAS pairing, SQLite trust store), Android MediaProjection/MediaCodec H.264/H.265 hardware encoding, AccessibilityService input control, and a Flutter desktop client with Apple VideoToolbox decoding.",
+    image: "/eclipse_banner.svg",
+    link: "https://github.com/Sabari-Vasan-SM/ECLIPSE",
+    github: "https://github.com/Sabari-Vasan-SM/ECLIPSE",
+    technologies: ["Rust", "QUIC / TLS 1.3", "Kotlin", "Jetpack Compose", "Flutter", "VideoToolbox"],
+    features: [
+      "Strictly serverless P2P discovery (mDNS) & encrypted QUIC + TLS 1.3 transport",
+      "Explicit Ed25519 device pairing with 6-digit SAS verification & SQLite trust store",
+      "Hardware-accelerated H.264/H.265 mirroring via MediaCodec & Apple VideoToolbox",
+      "Full remote mouse, keyboard, and Android navigation via AccessibilityService",
+      "App launcher, chunked P2P file transfer, bidirectional clipboard & notification sync",
+    ],
+    category: "Systems / Cross-Platform P2P",
+  },
+  {
     title: "Gloss Salon Management System",
     description:
       "Appointments, Billing, CRM, Inventory, Staff & Analytics — all in one beautifully simple platform for solo studios and multi-location salon chains.",

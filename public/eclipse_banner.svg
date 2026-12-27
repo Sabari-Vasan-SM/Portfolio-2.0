@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.1" fill="#ffffff" fill-opacity="0.1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="#09090b"/>
+  <rect width="1280" height="720" fill="url(#dots)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+
+  <!-- Header -->
+  <text x="640" y="96" text-anchor="middle" fill="#22c55e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="4">SERVERLESS P2P • QUIC / TLS 1.3 • mDNS</text>
+  <text x="640" y="152" text-anchor="middle" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="700" letter-spacing="-1">Project ECLIPSE</text>
+  <text x="640" y="188" text-anchor="middle" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="20">Wireless Android Desktop Experience for macOS &amp; Windows</text>
+
+  <!-- Android Phone -->
+  <g transform="translate(220 260)">
+    <rect x="0" y="0" width="190" height="330" rx="28" fill="#111115" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+    <rect x="14" y="24" width="162" height="282" rx="18" fill="#18181f" stroke="#22c55e" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="95" cy="14" r="3" fill="#52525b"/>
+    <text x="95" y="140" text-anchor="middle" fill="#22c55e" font-family="ui-monospace, monospace" font-size="14" font-weight="600">ANDROID</text>
+    <text x="95" y="168" text-anchor="middle" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="16" font-weight="600">MediaCodec</text>
+    <text x="95" y="192" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="12">H.264 / H.265</text>
+    <rect x="38" y="220" width="114" height="28" rx="8" fill="#22c55e" fill-opacity="0.14" stroke="#22c55e" stroke-opacity="0.4"/>
+    <text x="95" y="239" text-anchor="middle" fill="#4ade80" font-family="ui-monospace, monospace" font-size="11">Ed25519 • SAS</text>
+  </g>
+
+  <!-- P2P Wire -->
+  <line x1="428" y1="425" x2="670" y2="425" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="8 8"/>
+  <circle cx="549" cy="425" r="46" fill="#0f1412" stroke="#22c55e" stroke-opacity="0.6" stroke-width="2"/>
+  <text x="549" y="421" text-anchor="middle" fill="#4ade80" font-family="ui-monospace, monospace" font-size="13" font-weight="700">QUIC</text>
+  <text x="549" y="439" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">Rust Core</text>
+
+  <!-- Desktop Window -->
+  <g transform="translate(686 250)">
+    <rect x="0" y="0" width="380" height="350" rx="22" fill="#111115" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+    <rect x="0" y="0" width="380" height="36" rx="22" fill="#18181d"/>
+    <circle cx="24" cy="18" r="5" fill="#ef4444" fill-opacity="0.7"/>
+    <circle cx="42" cy="18" r="5" fill="#f59e0b" fill-opacity="0.7"/>
+    <circle cx="60" cy="18" r="5" fill="#22c55e" fill-opacity="0.7"/>
+    <text x="190" y="22" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="12">eclipse-desktop (Flutter + VideoToolbox)</text>
+
+    <rect x="24" y="58" width="332" height="190" rx="14" fill="#18181f" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="190" y="135" text-anchor="middle" fill="#fafafa" font-family="system-ui, sans-serif" font-size="22" font-weight="600">Low-Latency Mirroring</text>
+    <text x="190" y="165" text-anchor="middle" fill="#4ade80" font-family="ui-monospace, monospace" font-size="13">No Cloud • No Accounts • No Root</text>
+
+    <rect x="24" y="266" width="102" height="58" rx="10" fill="#18181f" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="75" y="294" text-anchor="middle" fill="#e4e4e7" font-family="ui-monospace, monospace" font-size="11">Input Control</text>
+    <text x="75" y="311" text-anchor="middle" fill="#71717a" font-family="ui-monospace, monospace" font-size="10">Accessibility</text>
+
+    <rect x="139" y="266" width="102" height="58" rx="10" fill="#18181f" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="190" y="294" text-anchor="middle" fill="#e4e4e7" font-family="ui-monospace, monospace" font-size="11">File Transfer</text>
+    <text x="190" y="311" text-anchor="middle" fill="#71717a" font-family="ui-monospace, monospace" font-size="10">P2P Chunked</text>
+
+    <rect x="254" y="266" width="102" height="58" rx="10" fill="#18181f" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="305" y="294" text-anchor="middle" fill="#e4e4e7" font-family="ui-monospace, monospace" font-size="11">Clipboard</text>
+    <text x="305" y="311" text-anchor="middle" fill="#71717a" font-family="ui-monospace, monospace" font-size="10">Notifications</text>
+  </g>
+</svg>

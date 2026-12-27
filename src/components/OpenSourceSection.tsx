@@ -31,24 +31,43 @@ const contributions: OpenSourceProject[] = [
   {
     project: "Echo Music",
     role: "Open-Source Contributor",
-    stack: ["Android", "Kotlin", "Jetpack Compose"],
-    badge: "5 Merged PRs",
+    stack: ["Android", "Kotlin", "Jetpack Compose", "USB Audio", "InnerTube"],
+    badge: "13 Merged PRs",
     image: "/echo_music_banner.png",
     repoUrl: "https://github.com/EchoMusicApp/Echo-Music",
     summary:
-      "Contributed 5 merged pull requests resolving playback, audio matching, lyrics parsing, and UI layout bugs.",
+      "Contributed 13 merged pull requests across playback & stream resolution, InnerTube auth, USB DAC audio, track matching, search ranking, lyrics parsing, and Jetpack Compose UI/theming.",
     highlights: [
       {
-        text: "Restored YouTube Music listening history sync by implementing PoToken retry and multi-client InnerTube fallbacks.",
+        category: "Playback & InnerTube",
+        text: "Restored YouTube Music listening history sync, repaired the InnerTubeXResolver fallback client chain, added __Secure-3PAPISID/__Secure-1PAPISID cookie fallbacks for SAPISIDHASH, and eliminated redundant slow fallbacks during stream resolution.",
+        prs: [
+          { label: "PR #1021", url: "https://github.com/EchoMusicApp/Echo-Music/pull/1021" },
+          { label: "PR #1168", url: "https://github.com/EchoMusicApp/Echo-Music/pull/1168" },
+          { label: "PR #1169", url: "https://github.com/EchoMusicApp/Echo-Music/pull/1169" },
+          { label: "PR #1176", url: "https://github.com/EchoMusicApp/Echo-Music/pull/1176" },
+        ],
       },
       {
-        text: "Built a shared TrackMatcher with unit tests to validate title, artist, duration, and vocal-altering qualifiers (instrumental/karaoke) across external audio sources (JioSaavn, Monochrome, and add-ons).",
+        category: "Track Matching & Search",
+        text: "Built a shared TrackMatcher validating title, artist, duration, and rejecting instrumental/karaoke substitutes across ExtraAudioSources & Spotify sync, and improved exact-match search ranking for decorated titles and filtered tabs.",
+        prs: [
+          { label: "PR #1075", url: "https://github.com/EchoMusicApp/Echo-Music/pull/1075" },
+          { label: "PR #1093", url: "https://github.com/EchoMusicApp/Echo-Music/pull/1093" },
+          { label: "PR #1210", url: "https://github.com/EchoMusicApp/Echo-Music/pull/1210" },
+          { label: "PR #1195", url: "https://github.com/EchoMusicApp/Echo-Music/pull/1195" },
+        ],
       },
       {
-        text: "Fixed Jetpack Compose BottomSheet state invalidation and translation anchoring across screen rotations.",
-      },
-      {
-        text: "Fixed Enhanced LRC word-sync ordering and multi-vocalist {agent} tag parsing for YouLyPlus and BetterLyrics providers.",
+        category: "UI, Theme & Lyrics",
+        text: "Implemented the Cyberpunk UI design system & theme mode, preserved custom display density across configuration changes, kept the BottomSheet mini player anchored across rotations, synced system/slider volume to USB DAC software attenuation, and fixed YouLyPlus word-sync & BetterLyrics {agent} tag parsing.",
+        prs: [
+          { label: "PR #1211", url: "https://github.com/EchoMusicApp/Echo-Music/pull/1211" },
+          { label: "PR #1196", url: "https://github.com/EchoMusicApp/Echo-Music/pull/1196" },
+          { label: "PR #1045", url: "https://github.com/EchoMusicApp/Echo-Music/pull/1045" },
+          { label: "PR #1170", url: "https://github.com/EchoMusicApp/Echo-Music/pull/1170" },
+          { label: "PR #1022", url: "https://github.com/EchoMusicApp/Echo-Music/pull/1022" },
+        ],
       },
     ],
   },
