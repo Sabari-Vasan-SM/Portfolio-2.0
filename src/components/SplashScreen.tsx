@@ -53,7 +53,7 @@ const SplashScreen = () => {
       if (finished) return;
       if (start === undefined) start = now;
       const p = Math.min((now - start) / DURATION, 1);
-      fill.style.width = `${p * 100}%`;
+      fill.style.transform = `scaleX(${p})`;
 
       while (shown < STEPS.length && p >= (shown + 0.3) / 9) {
         const [n, w, msg] = STEPS[shown++];

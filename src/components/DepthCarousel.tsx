@@ -162,15 +162,27 @@ const DepthCarousel = ({
       let opacity = d < 0 ? Math.max(0, 1 + d) : 1;
       if (!shown) opacity = 0;
 
+      if (opacity <= 0.005) {
+        el.style.visibility = "hidden";
+        el.style.opacity = "0";
+        el.style.pointerEvents = "none";
+        continue;
+      }
+
       const brightness = Math.max(0.15, 1 - back * cfg.falloff);
-      const blurPx = cfg.blur > 0 ? Math.min(cfg.blur, (back / Math.max(1, cfg.visibleCards)) * cfg.blur) : 0;
+      const rawBlur = cfg.blur > 0 ? Math.min(cfg.blur, (back / Math.max(1, cfg.visibleCards)) * cfg.blur) : 0;
+      const blurPx = Math.round(rawBlur * 2) / 2;
       const zi = Math.round(2000 - d * 20);
 
-      el.style.transform = `translate(-50%, -50%) scale(${sc}) translateX(${tx.toFixed(2)}px) translateZ(${tz.toFixed(2)}px) rotateY(${ry.toFixed(3)}deg)`;
+      el.style.visibility = "visible";
+      el.style.transform = `translate3d(-50%, -50%, 0) scale(${sc}) translate3d(${tx.toFixed(2)}px, 0, ${tz.toFixed(2)}px) rotateY(${ry.toFixed(3)}deg)`;
       el.style.opacity = opacity.toFixed(3);
-      el.style.filter = `brightness(${brightness.toFixed(3)}) blur(${blurPx.toFixed(2)}px)`;
+      el.style.filter =
+        blurPx > 0 || brightness < 0.999
+          ? `brightness(${brightness.toFixed(2)})${blurPx > 0 ? ` blur(${blurPx.toFixed(1)}px)` : ""}`
+          : "none";
       el.style.zIndex = String(zi);
-      el.style.pointerEvents = shown && opacity > 0.05 ? "auto" : "none";
+      el.style.pointerEvents = "auto";
 
       const ov = overlayRefs.current[i];
       if (ov) ov.style.opacity = clamp(back * cfg.falloff * 1.25, 0, 0.86).toFixed(3);
@@ -322,9 +334,6 @@ const DepthCarousel = ({
   useEffect(() => {
     reducedRef.current = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!autoplay || reducedRef.current || count < 2) return;
-    const root = rootRef.current;
-    let hovered = false;
-    let focused = false;
     const stop = () => {
       if (autoTimerRef.current) window.clearInterval(autoTimerRef.current);
       autoTimerRef.current = null;
@@ -333,34 +342,14 @@ const DepthCarousel = ({
       stop();
       autoTimerRef.current = window.setInterval(
         () => {
-          if (!hovered && !focused) navigateBy(1);
+          navigateBy(1);
         },
         Math.max(cfgRef.current.autoplayDelay, 600),
       );
     };
-    const onEnter = () => {
-      hovered = true;
-    };
-    const onLeave = () => {
-      hovered = false;
-    };
-    const onFocusIn = () => {
-      focused = true;
-    };
-    const onFocusOut = () => {
-      focused = false;
-    };
-    root?.addEventListener("mouseenter", onEnter);
-    root?.addEventListener("mouseleave", onLeave);
-    root?.addEventListener("focusin", onFocusIn);
-    root?.addEventListener("focusout", onFocusOut);
     start();
     return () => {
       stop();
-      root?.removeEventListener("mouseenter", onEnter);
-      root?.removeEventListener("mouseleave", onLeave);
-      root?.removeEventListener("focusin", onFocusIn);
-      root?.removeEventListener("focusout", onFocusOut);
     };
   }, [autoplay, autoplayDelay, count, navigateBy]);
 
@@ -406,7 +395,7 @@ const DepthCarousel = ({
             aria-hidden={active !== i}
             onClick={() => onCardClick(i)}
           >
-            <img className="depth-carousel__img" src={item.image} alt={item.alt || ""} draggable={false} />
+            <img className="depth-carousel__img" src={item.image} alt={item.alt || ""} draggable={false} decoding="async" />
             <span
               className="depth-carousel__tint"
               ref={(el) => {

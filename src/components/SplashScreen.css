@@ -21,6 +21,8 @@
   justify-content: center;
   gap: 14px;
   padding: 16px;
+  contain: layout style paint;
+  will-change: opacity;
   transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
@@ -33,6 +35,8 @@
 .vasan-splash svg {
   width: min(94vw, 600px);
   max-height: 62vh;
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 .vasan-splash .wire {
@@ -93,6 +97,7 @@
 }
 
 .vasan-splash .hand {
+  will-change: transform;
   animation: vasan-type 0.18s ease-in-out infinite alternate;
 }
 
@@ -107,6 +112,7 @@
 }
 
 .vasan-splash .head {
+  will-change: transform;
   animation: vasan-nod 0.9s ease-in-out infinite alternate;
 }
 
@@ -138,7 +144,10 @@
 
 .vasan-splash-fill {
   height: 100%;
-  width: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
   background: var(--sp-glow);
 }
 

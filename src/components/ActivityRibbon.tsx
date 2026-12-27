@@ -132,9 +132,9 @@ function Readout({ text, index, measure }: { text: string; index: number; measur
   const style = (offset: number): CSSProperties => {
     const y = (offset - roll.position) * roll.direction;
     return {
-      transform: `translateY(${y * 84}%) scaleY(${1 - y * y * 0.15})`,
+      transform: `translate3d(0, ${y * 84}%, 0) scaleY(${1 - y * y * 0.15})`,
       opacity: Math.min(1, (1 - Math.abs(y)) * 2.5),
-      filter: blur > 0.1 ? `blur(${blur.toFixed(2)}px)` : undefined,
+      filter: blur > 0.3 ? `blur(${(Math.round(blur * 2) / 2).toFixed(1)}px)` : undefined,
     };
   };
 

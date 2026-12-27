@@ -7,6 +7,7 @@
   width: var(--folder-w);
   height: calc(var(--folder-tab-h) + var(--folder-h));
   vertical-align: middle;
+  contain: layout style;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -33,6 +34,8 @@
   top: 0;
   left: 0;
   transform-origin: 0 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   will-change: transform;
 }
 

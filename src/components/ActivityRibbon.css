@@ -13,6 +13,7 @@
   line-height: 20px;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+  contain: layout style;
   user-select: none;
 }
 
@@ -91,12 +92,14 @@
 
 .activity-ribbon__digit {
   display: block;
+  will-change: transform, opacity;
 }
 
 .activity-ribbon__ghost {
   position: absolute;
   top: 0;
   left: 0;
+  will-change: transform, opacity;
 }
 
 .activity-ribbon__ghost::before {
@@ -140,6 +143,8 @@
   display: block;
   overflow: visible;
   pointer-events: none;
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 .activity-ribbon__guide {

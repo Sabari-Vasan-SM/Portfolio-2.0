@@ -311,7 +311,12 @@ const ProjectsSection = () => {
   return (
     <section id="projects" className="py-16 md:py-24 px-4 sm:px-6 relative overflow-hidden" ref={ref}>
       {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] bg-terminal-green/5 blur-[140px] pointer-events-none -z-10 rounded-full transform-gpu" />
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] pointer-events-none -z-10 rounded-full"
+        style={{
+          background: "radial-gradient(ellipse at center, hsl(var(--terminal-green) / 0.08) 0%, transparent 70%)",
+        }}
+      />
 
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
@@ -351,7 +356,7 @@ const ProjectsSection = () => {
           initial={{ opacity: 0, scale: 0.98 }}
           animate={inView ? { opacity: 1, scale: 1 } : {}}
           transition={{ delay: 0.2 }}
-          className="relative min-h-[460px] md:min-h-[520px] flex flex-col items-center justify-center my-8 py-8 px-4 rounded-3xl border border-border/30 bg-gradient-to-b from-muted/15 via-background/60 to-muted/20 backdrop-blur-sm overflow-visible"
+          className="relative min-h-[460px] md:min-h-[520px] flex flex-col items-center justify-center my-8 py-8 px-4 rounded-3xl border border-border/30 bg-gradient-to-b from-muted/20 via-background/85 to-muted/25 overflow-visible"
         >
           {/* Interactive 3D Folder Component */}
           <div className="my-auto py-10 flex items-center justify-center relative z-10 w-full overflow-visible">

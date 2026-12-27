@@ -11,7 +11,6 @@ import ContactSection from "@/components/ContactSection";
 import FooterSection from "@/components/FooterSection";
 import ChatBot from "@/components/ChatBot";
 import ClickCursor from "@/components/ClickCursor";
-import DotGrid from "@/components/DotGrid";
 
 const Index = () => {
   useEffect(() => {
@@ -25,23 +24,7 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip">
-      <div className="fixed inset-0 z-0 pointer-events-none transform-gpu">
-        <DotGrid
-          dotSize={5}
-          gap={16}
-          baseColor="#2e2e2e"
-          activeColor="#c6c6c6"
-          proximity={100}
-          shockRadius={250}
-          shockStrength={4}
-          resistance={750}
-          returnDuration={1.5}
-        />
-      </div>
-
-      <div className="fixed inset-0 z-[1] bg-background/70" />
-
+    <div className="relative min-h-screen overflow-x-clip bg-background">
       <div className="relative z-10">
         <ClickCursor />
         <NavBar />
